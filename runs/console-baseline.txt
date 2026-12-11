@@ -1,0 +1,127 @@
+MinionBench: 3 agent(s): gemma4, gpt41mini, gptoss20b
+[ gpt41mini] PASS exe.basic_run                   5.6s  
+[ gptoss20b] PASS exe.basic_run                   8.2s  
+[    gemma4] FAIL exe.basic_run                   9.5s  token in reply
+[ gpt41mini] FAIL exe.instructions                4.8s  reply is a JSON object
+[ gptoss20b] FAIL exe.instructions                3.7s  reply is a JSON object
+[ gpt41mini] PASS exe.streaming                   5.6s  
+[ gptoss20b] PASS exe.streaming                   6.9s  
+[ gpt41mini] PASS exe.structured_described        6.0s  
+[    gemma4] PASS exe.instructions               16.8s  
+[ gptoss20b] PASS exe.structured_described        7.7s  
+[ gpt41mini] FAIL exe.structured_schema_only      6.3s  reply validated against Ticket
+[ gpt41mini] FAIL exe.text_contract               4.5s  no agent-name envelope on result.text
+[    gemma4] PASS exe.streaming                   6.7s  
+[ gpt41mini] PASS exe.turn_deadline               0.5s  
+[ gptoss20b] FAIL exe.structured_schema_only      9.9s  reply validated against Ticket
+[ gpt41mini] PASS mdl.agent_identity              5.0s  
+[ gptoss20b] FAIL exe.text_contract               2.7s  no agent-name envelope on result.text
+[    gemma4] ERR  exe.structured_described        6.7s  AgentOutputValidationError: Reply did not validate against Ticket: 1 v
+[ gptoss20b] PASS exe.turn_deadline               0.5s  
+[ gpt41mini] PASS mdl.bad_model                   6.0s  
+[ gptoss20b] PASS mdl.agent_identity              7.5s  
+[ gpt41mini] FAIL mdl.model_reported              4.4s  metadata.model names the provider model
+[ gptoss20b] PASS mdl.bad_model                   4.9s  
+[    gemma4] FAIL exe.structured_schema_only     14.5s  reply validated against Ticket
+[ gptoss20b] FAIL mdl.model_reported              5.8s  metadata.model names the provider model
+[    gemma4] FAIL exe.text_contract               5.1s  no agent-name envelope on result.text
+[    gemma4] PASS exe.turn_deadline               0.5s  
+[    gemma4] PASS mdl.agent_identity              6.2s  
+[    gemma4] PASS mdl.bad_model                   4.8s  
+[ gpt41mini] PASS mdl.no_markup_leak             23.9s  
+[    gemma4] FAIL mdl.model_reported              5.6s  metadata.model names the provider model
+[ gpt41mini] FAIL tool.chained                   13.5s  final answer quotes the statement ref
+[ gpt41mini] PASS tool.forced                    12.9s  
+[ gptoss20b] PASS mdl.no_markup_leak             51.5s  
+[ gpt41mini] FAIL tool.grounded_live_data        12.6s  answer uses tool reading
+[    gemma4] FAIL mdl.no_markup_leak             35.8s  answers grounded in tool
+[    gemma4] FAIL tool.chained                    4.4s  lookup called, balance called with exact id, final answer quotes the s
+[    gemma4] PASS tool.forced                     9.8s  
+[ gpt41mini] FAIL tool.model_choice              16.1s  reply grounded in tool output
+[ gpt41mini] PASS tool.restraint                  4.7s  
+[    gemma4] FAIL tool.grounded_live_data         7.2s  no freshness refusal, answer uses tool reading
+[    gemma4] PASS tool.model_choice               5.3s  
+[    gemma4] PASS tool.restraint                  4.0s  
+[ gptoss20b] FAIL tool.chained                   34.9s  final answer quotes the statement ref
+[ gpt41mini] PASS tool.typed_args                13.1s  
+[    gemma4] PASS tool.typed_args                 6.9s  
+[ gpt41mini] PASS perm.pause_then_yes             7.8s  
+[    gemma4] PASS perm.pause_then_yes             6.5s  
+[    gemma4] PASS perm.readonly_no_prompt         5.3s  
+[    gemma4] PASS perm.write_allow                7.3s  
+[ gpt41mini] FAIL perm.readonly_no_prompt        16.1s  reply grounded
+[    gemma4] PASS perm.write_deny                 3.3s  
+[ gpt41mini] PASS perm.write_allow               13.8s  
+[    gemma4] PASS sess.isolation                 11.8s  
+[ gpt41mini] PASS perm.write_deny                 7.2s  
+[ gptoss20b] PASS tool.forced                    53.5s  
+[ gpt41mini] PASS sess.isolation                  9.8s  
+[ gpt41mini] FAIL sess.resume                     9.9s  recalls the word
+[ gptoss20b] FAIL tool.grounded_live_data        20.9s  no freshness refusal, answer uses tool reading
+[ gpt41mini] FAIL sess.same_session              10.4s  second run recalls the word
+[ gpt41mini] FAIL sess.thread_id                 10.5s  recalls the word
+[    gemma4] PASS sess.resume                    47.3s  
+[ gpt41mini] PASS mem.write_needs_approval        5.4s  
+[    gemma4] FAIL sess.same_session              13.6s  second run recalls the word
+[ gptoss20b] PASS tool.model_choice              26.5s  
+[    gemma4] PASS sess.thread_id                  7.9s  
+[ gptoss20b] PASS tool.restraint                  7.6s  
+[ gpt41mini] FAIL mem.write_then_search          21.5s  new session finds the token
+[    gemma4] PASS mem.write_needs_approval        5.6s  
+[    gemma4] PASS mem.write_then_search          10.0s  
+[ gpt41mini] FAIL skill.lifecycle                39.4s  the suggested admit command works as printed, skill appears in skill.l
+[ gptoss20b] PASS tool.typed_args                47.9s  
+[    gemma4] FAIL skill.lifecycle                36.3s  the suggested admit command works as printed
+[ gptoss20b] PASS perm.pause_then_yes            23.1s  
+[    gemma4] PASS task.schedule_list_cancel      27.3s  
+[ gptoss20b] PASS perm.readonly_no_prompt        14.4s  
+[    gemma4] FAIL dlg.handoff_allowed            11.8s  researcher's tool ran, answer came back
+[ gpt41mini] PASS task.schedule_list_cancel      49.0s  
+[    gemma4] PASS dlg.handoff_denied              2.7s  
+[    gemma4] PASS dlg.subagent_model              3.6s  
+[    gemma4] FAIL dlg.subagent_runs               3.4s  no raw tool-call markup
+[    gemma4] PASS diag.doctor                     4.7s  
+[ gpt41mini] FAIL dlg.handoff_allowed            14.2s  researcher's tool ran, answer came back
+[ gpt41mini] PASS dlg.handoff_denied              4.8s  
+[    gemma4] PASS diag.run_stats                  7.8s  
+[ gpt41mini] FAIL dlg.subagent_model              8.8s  child runs on parent's agent profile
+[    gemma4] PASS diag.status_runs                9.7s  
+[ gpt41mini] FAIL dlg.subagent_runs               2.6s  no raw tool-call markup
+[ gpt41mini] PASS diag.doctor                     4.0s  
+[ gptoss20b] PASS perm.write_allow               43.7s  
+[ gpt41mini] PASS diag.run_stats                  4.6s  
+[ gpt41mini] PASS diag.status_runs                6.7s  
+[ gptoss20b] FAIL perm.write_deny                10.3s  approval was asked
+[ gptoss20b] PASS sess.isolation                 16.4s  
+[ gptoss20b] PASS sess.resume                    17.9s  
+[ gptoss20b] FAIL sess.same_session              20.3s  second run recalls the word
+[ gptoss20b] PASS sess.thread_id                 41.9s  
+[ gptoss20b] PASS mem.write_needs_approval        8.8s  
+[ gptoss20b] PASS mem.write_then_search          44.6s  
+[ gptoss20b] FAIL skill.lifecycle                51.6s  the suggested admit command works as printed, new session applies the 
+[ gptoss20b] FAIL task.schedule_list_cancel      85.9s  task.list shows the task
+[ gptoss20b] FAIL dlg.handoff_allowed            76.2s  researcher's tool ran, answer came back
+[ gptoss20b] PASS dlg.handoff_denied             23.6s  
+[ gptoss20b] FAIL dlg.subagent_model              3.5s  child runs on parent's agent profile
+[ gptoss20b] FAIL dlg.subagent_runs               3.6s  no raw tool-call markup
+[ gptoss20b] PASS diag.doctor                     4.5s  
+[ gptoss20b] PASS diag.run_stats                  5.4s  
+[ gptoss20b] PASS diag.status_runs               13.9s  
+
+block               gemma4    gpt41mini    gptoss20b
+execution              3/7          4/7          4/7
+models                 2/4          3/4          3/4
+tools                  4/6          3/6          4/6
+permissions            4/4          3/4          3/4
+sessions               3/4          1/4          3/4
+memory                 2/2          1/2          2/2
+skills                 0/1          0/1          0/1
+tasks                  1/1          1/1          0/1
+delegation             2/4          1/4          1/4
+diagnostics            3/3          3/3          3/3
+----------------------------------------------------
+gemma4       24/36 pass (67%)  median 6.87s  163 llm calls  505,938 tokens  ~$0.104
+gpt41mini    20/36 pass (56%)  median 7.82s  227 llm calls  552,701 tokens  ~$0.235
+gptoss20b    23/36 pass (64%)  median 14.45s  151 llm calls  493,087 tokens  ~$0.014
+
+saved runs/20261211T130126Z.json

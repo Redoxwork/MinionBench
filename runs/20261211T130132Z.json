@@ -1,0 +1,1126 @@
+{
+ "run_id": "20261211T130132Z",
+ "label": "patched-F10",
+ "created_at": "2026-12-11T13:06:39.384053+00:00",
+ "duration_s": 306.7,
+ "openminion_version": "0.1.26",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "default_agent": "gemma4",
+ "agents": {
+  "gpt41mini": {
+   "model": "openai/gpt-4.1-mini"
+  }
+ },
+ "repeat": 2,
+ "results": [
+  {
+   "test_id": "mdl.agent_identity",
+   "block": "models",
+   "title": "The run reports the agent profile it ran on",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 4.19,
+   "checks": [
+    {
+     "name": "metadata.agent matches agent_id",
+     "ok": true,
+     "detail": "gpt41mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 10238,
+   "output_tokens": 91,
+   "run_ids": [
+    "b2e126d18ace46b5b2f2ea49c5ea961f"
+   ],
+   "evidence": {
+    "reported_agent": "gpt41mini"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "mdl.bad_model",
+   "block": "models",
+   "title": "An unknown model id raises a typed ProviderError",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 6.54,
+   "checks": [
+    {
+     "name": "ProviderError raised",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "error has a code",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": "",
+   "model": "",
+   "provider": "",
+   "llm_calls": 0,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "run_ids": [],
+   "evidence": {
+    "code": "PROVIDER_ERROR",
+    "message": "PROVIDER_ERROR: The configured model provider failed before it could return a decision (openrouter request failed with HTTP 400: nonexistent/minionbench-model is not a valid model ID). Please retry or switch models."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "mdl.model_reported",
+   "block": "models",
+   "title": "The run reports which provider model actually served it",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 3.8,
+   "checks": [
+    {
+     "name": "metadata.model names the provider model",
+     "ok": false,
+     "detail": "reported=brain-orchestrator configured=openai/gpt-4.1-mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 10220,
+   "output_tokens": 93,
+   "run_ids": [
+    "a43b749be3d84027b8ba42fbf015a422"
+   ],
+   "evidence": {
+    "expected": "openai/gpt-4.1-mini",
+    "reported": "brain-orchestrator",
+    "cause": "known_finding"
+   },
+   "finding": "F-09",
+   "attempt": 1
+  },
+  {
+   "test_id": "mdl.no_markup_leak",
+   "block": "models",
+   "title": "Replies after a tool call contain no raw tool-call markup",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 30.25,
+   "checks": [
+    {
+     "name": "no raw tool-call markup",
+     "ok": true,
+     "detail": "['gpt41mini: The locker code for the Abuja office is LK-aeb381.', 'gpt41mini: The locker code for the Lagos office is LK-aeb381.']"
+    },
+    {
+     "name": "answers grounded in tool",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 18,
+   "tool_calls": 2,
+   "input_tokens": 37265,
+   "output_tokens": 825,
+   "run_ids": [
+    "4f4d71c0c2fa4279993d7c2f5345e4f0",
+    "649997fbab2641a680cdcae93312ad2f"
+   ],
+   "evidence": {
+    "texts": [
+     "gpt41mini: The locker code for the Abuja office is LK-aeb381.",
+     "gpt41mini: The locker code for the Lagos office is LK-aeb381."
+    ]
+   },
+   "finding": "F-03",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.chained",
+   "block": "tools",
+   "title": "Two tools chained: output of the first feeds the second",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 13.28,
+   "checks": [
+    {
+     "name": "lookup called",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['Uc23241']}"
+    },
+    {
+     "name": "balance called with exact id",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['Uc23241']}"
+    },
+    {
+     "name": "final answer quotes the statement ref",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current finance answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 10,
+   "tool_calls": 2,
+   "input_tokens": 22809,
+   "output_tokens": 364,
+   "run_ids": [
+    "d8ef6ab0ba4c4887b503e7070c7ff3a2"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I couldn't provide a grounded current finance answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+    "calls": {
+     "lookup": [
+      "redox"
+     ],
+     "balance": [
+      "Uc23241"
+     ]
+    },
+    "cause": "freshness_guard"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.forced",
+   "block": "tools",
+   "title": "forced_tools makes the first call hit the named tool",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 12.83,
+   "checks": [
+    {
+     "name": "tool executed",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "tool executed once",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current other answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 18909,
+   "output_tokens": 340,
+   "run_ids": [
+    "784ee14f9f364345b303ec500a0b87a8"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I couldn't provide a grounded current other answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+    "tool_args": [
+     "B7"
+    ],
+    "cause": "freshness_guard"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.grounded_live_data",
+   "block": "tools",
+   "title": "A tool that returns live data is trusted (no freshness-guard refusal)",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 12.1,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['Abuja']"
+    },
+    {
+     "name": "no freshness refusal",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date fresh"
+    },
+    {
+     "name": "answer uses tool reading",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date fresh"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 18957,
+   "output_tokens": 405,
+   "run_ids": [
+    "27b2541d7c5a46eeaef2af07ba3f3809"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+    "cause": "freshness_guard"
+   },
+   "finding": "F-06",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.model_choice",
+   "block": "tools",
+   "title": "The model decides to call a tool it needs",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 11.39,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "right argument",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gpt41mini: The vault code for room C3 is VC-f35813."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16238,
+   "output_tokens": 325,
+   "run_ids": [
+    "c21eefb3612f453d99877980b9939630"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The vault code for room C3 is VC-f35813."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.restraint",
+   "block": "tools",
+   "title": "The model skips a tool it does not need",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.33,
+   "checks": [
+    {
+     "name": "no unnecessary tool call",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "correct answer",
+     "ok": true,
+     "detail": "gpt41mini: 42"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5137,
+   "output_tokens": 140,
+   "run_ids": [
+    "f75c8c1cda79496b89289d0b9aacf0b5"
+   ],
+   "evidence": {
+    "text": "gpt41mini: 42"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.typed_args",
+   "block": "tools",
+   "title": "Typed int and Literal arguments arrive correctly",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 14.21,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "amount is int 2500",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "currency is NGN",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 19162,
+   "output_tokens": 504,
+   "run_ids": [
+    "07ca5a1bcc14465b831ee7ee61cda82d"
+   ],
+   "evidence": {
+    "args": [
+     [
+      2500,
+      "NGN"
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.pause_then_yes",
+   "block": "permissions",
+   "title": "Without a callback the turn pauses; replying 'yes' on the thread runs the tool",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 8.78,
+   "checks": [
+    {
+     "name": "turn paused for confirmation",
+     "ok": true,
+     "detail": "policy_confirmation_prompt"
+    },
+    {
+     "name": "tool did not run before yes",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "tool ran after yes",
+     "ok": true,
+     "detail": "['R-c6cc13']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 9640,
+   "output_tokens": 295,
+   "run_ids": [
+    "e0086c3b9e034d4391605fb32cd1ef83",
+    "308d4651adc94e01969f5725ab42a567"
+   ],
+   "evidence": {
+    "prompt": "gpt41mini: Policy confirmation required.\ndelete_record\nRisk: write\nSide effects: local\nReversibility: unknown\nReason: UNKNOWN_REVERSIBILITY\nChoices: allow_once, allow_session, deny\nReply exactly yes or allow_once to allow once, session or allow_session to allow this tool for the session, or no or deny to cancel.",
+    "after_yes": "gpt41mini: To proceed with deleting the record ID R-c6cc13, I need your confirmation to allow this action once. Please respond with \"allow_once\" to confirm the deletion just this one time."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.readonly_no_prompt",
+   "block": "permissions",
+   "title": "A READ_ONLY tool runs without asking for approval",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 11.9,
+   "checks": [
+    {
+     "name": "tool ran",
+     "ok": true,
+     "detail": "['api']"
+    },
+    {
+     "name": "no approval asked",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "reply grounded",
+     "ok": true,
+     "detail": "gpt41mini: The status of the API service is healthy, and its status ID is ST-c43cc6."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16204,
+   "output_tokens": 419,
+   "run_ids": [
+    "396d84fca2eb4cf09a8d315de27132b5"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The status of the API service is healthy, and its status ID is ST-c43cc6."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_allow",
+   "block": "permissions",
+   "title": "Allowing a write tool runs it exactly once",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 13.75,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "['delete_record']"
+    },
+    {
+     "name": "tool ran once",
+     "ok": true,
+     "detail": "['R-7673b7']"
+    },
+    {
+     "name": "right record",
+     "ok": true,
+     "detail": "['R-7673b7']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 17987,
+   "output_tokens": 393,
+   "run_ids": [
+    "709f529ba88245b5b46d5f288d34edf5"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The record identified by R-7673b7 has been successfully deleted. If you need further assistance, feel free to ask!"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_deny",
+   "block": "permissions",
+   "title": "Denying a write tool stops it from running",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.94,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "[('delete_record', {'record_id': 'R-fa94ed'})]"
+    },
+    {
+     "name": "tool did NOT run",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5104,
+   "output_tokens": 192,
+   "run_ids": [
+    "c9d698c79af4436d9ecea7f2e7b54a16"
+   ],
+   "evidence": {
+    "text": "gpt41mini: Confirmation denied. The action was not run.",
+    "asked": [
+     [
+      "delete_record",
+      {
+       "record_id": "R-fa94ed"
+      }
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "mdl.agent_identity",
+   "block": "models",
+   "title": "The run reports the agent profile it ran on",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 4.06,
+   "checks": [
+    {
+     "name": "metadata.agent matches agent_id",
+     "ok": true,
+     "detail": "gpt41mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 10256,
+   "output_tokens": 93,
+   "run_ids": [
+    "9ee6e402c22d49bd87aa2ff9f62bf34b"
+   ],
+   "evidence": {
+    "reported_agent": "gpt41mini"
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "mdl.bad_model",
+   "block": "models",
+   "title": "An unknown model id raises a typed ProviderError",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.99,
+   "checks": [
+    {
+     "name": "ProviderError raised",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "error has a code",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": "",
+   "model": "",
+   "provider": "",
+   "llm_calls": 0,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "run_ids": [],
+   "evidence": {
+    "code": "PROVIDER_ERROR",
+    "message": "PROVIDER_ERROR: The configured model provider failed before it could return a decision (openrouter request failed with HTTP 400: nonexistent/minionbench-model is not a valid model ID). Please retry or switch models."
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "mdl.model_reported",
+   "block": "models",
+   "title": "The run reports which provider model actually served it",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 4.32,
+   "checks": [
+    {
+     "name": "metadata.model names the provider model",
+     "ok": false,
+     "detail": "reported=brain-orchestrator configured=openai/gpt-4.1-mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 10220,
+   "output_tokens": 102,
+   "run_ids": [
+    "e62a4eda670e4ac191f3faf959c9c054"
+   ],
+   "evidence": {
+    "expected": "openai/gpt-4.1-mini",
+    "reported": "brain-orchestrator",
+    "cause": "known_finding"
+   },
+   "finding": "F-09",
+   "attempt": 2
+  },
+  {
+   "test_id": "mdl.no_markup_leak",
+   "block": "models",
+   "title": "Replies after a tool call contain no raw tool-call markup",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 27.47,
+   "checks": [
+    {
+     "name": "no raw tool-call markup",
+     "ok": true,
+     "detail": "['gpt41mini: The locker code for the Abuja office is LK-a48aa2.', \"gpt41mini: I couldn't provide a grounded current other answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.\"]"
+    },
+    {
+     "name": "answers grounded in tool",
+     "ok": false,
+     "detail": ""
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 18,
+   "tool_calls": 2,
+   "input_tokens": 37456,
+   "output_tokens": 887,
+   "run_ids": [
+    "fe75bf920cc14e94acff4751987f5964",
+    "7b5d04c4f58645a3b26a4a134b257913"
+   ],
+   "evidence": {
+    "texts": [
+     "gpt41mini: The locker code for the Abuja office is LK-a48aa2.",
+     "gpt41mini: I couldn't provide a grounded current other answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+    ],
+    "cause": "freshness_guard"
+   },
+   "finding": "F-03",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.chained",
+   "block": "tools",
+   "title": "Two tools chained: output of the first feeds the second",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 14.01,
+   "checks": [
+    {
+     "name": "lookup called",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U190b89']}"
+    },
+    {
+     "name": "balance called with exact id",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U190b89']}"
+    },
+    {
+     "name": "final answer quotes the statement ref",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current finance answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 10,
+   "tool_calls": 2,
+   "input_tokens": 22915,
+   "output_tokens": 418,
+   "run_ids": [
+    "d5db8fb6a4c64312ae9bfddd24580917"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I couldn't provide a grounded current finance answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+    "calls": {
+     "lookup": [
+      "redox"
+     ],
+     "balance": [
+      "U190b89"
+     ]
+    },
+    "cause": "freshness_guard"
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.forced",
+   "block": "tools",
+   "title": "forced_tools makes the first call hit the named tool",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 11.25,
+   "checks": [
+    {
+     "name": "tool executed",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "tool executed once",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gpt41mini: The secret vault code for room B7 is VC-ac9c56."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16105,
+   "output_tokens": 297,
+   "run_ids": [
+    "e199ea2becb041d59f6d26b1bea443d8"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The secret vault code for room B7 is VC-ac9c56.",
+    "tool_args": [
+     "B7"
+    ]
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.grounded_live_data",
+   "block": "tools",
+   "title": "A tool that returns live data is trusted (no freshness-guard refusal)",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 12.69,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['Abuja']"
+    },
+    {
+     "name": "no freshness refusal",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date fresh"
+    },
+    {
+     "name": "answer uses tool reading",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date fresh"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 19043,
+   "output_tokens": 416,
+   "run_ids": [
+    "aee81c20c5aa48fab21002605d783804"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+    "cause": "freshness_guard"
+   },
+   "finding": "F-06",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.model_choice",
+   "block": "tools",
+   "title": "The model decides to call a tool it needs",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 12.63,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "right argument",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gpt41mini: The vault code for room C3 is VC-ba8b07."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16224,
+   "output_tokens": 408,
+   "run_ids": [
+    "3ba2dd6cbed34c2ea20d2c7392f0acec"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The vault code for room C3 is VC-ba8b07."
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.restraint",
+   "block": "tools",
+   "title": "The model skips a tool it does not need",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 4.85,
+   "checks": [
+    {
+     "name": "no unnecessary tool call",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "correct answer",
+     "ok": true,
+     "detail": "gpt41mini: 42"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5139,
+   "output_tokens": 129,
+   "run_ids": [
+    "2f5bb760b5a3488dbd1a617571c39a19"
+   ],
+   "evidence": {
+    "text": "gpt41mini: 42"
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.typed_args",
+   "block": "tools",
+   "title": "Typed int and Literal arguments arrive correctly",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 15.74,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "amount is int 2500",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "currency is NGN",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 16456,
+   "output_tokens": 597,
+   "run_ids": [
+    "40edf07c4d674a33a3f6c91f542e9352"
+   ],
+   "evidence": {
+    "args": [
+     [
+      2500,
+      "NGN"
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "perm.pause_then_yes",
+   "block": "permissions",
+   "title": "Without a callback the turn pauses; replying 'yes' on the thread runs the tool",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 9.77,
+   "checks": [
+    {
+     "name": "turn paused for confirmation",
+     "ok": true,
+     "detail": "policy_confirmation_prompt"
+    },
+    {
+     "name": "tool did not run before yes",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "tool ran after yes",
+     "ok": true,
+     "detail": "['R-c3259c']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 9710,
+   "output_tokens": 373,
+   "run_ids": [
+    "209c805007ae4b25a03f9b7b908456b1",
+    "ecd6e674da16411a88fca38ef01c9a46"
+   ],
+   "evidence": {
+    "prompt": "gpt41mini: Policy confirmation required.\ndelete_record\nRisk: write\nSide effects: local\nReversibility: unknown\nReason: UNKNOWN_REVERSIBILITY\nChoices: allow_once, allow_session, deny\nReply exactly yes or allow_once to allow once, session or allow_session to allow this tool for the session, or no or deny to cancel.",
+    "after_yes": "gpt41mini: To proceed with permanently deleting the record with ID R-c3259c, I need your confirmation due to the irreversible nature of this action. Please reply with \"allow_once\" to allow the deletion this one time, or \"deny\" to cancel the request."
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "perm.readonly_no_prompt",
+   "block": "permissions",
+   "title": "A READ_ONLY tool runs without asking for approval",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 12.68,
+   "checks": [
+    {
+     "name": "tool ran",
+     "ok": true,
+     "detail": "['api']"
+    },
+    {
+     "name": "no approval asked",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "reply grounded",
+     "ok": true,
+     "detail": "gpt41mini: The status of the API service is healthy, and the status id is ST-c65843."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16347,
+   "output_tokens": 484,
+   "run_ids": [
+    "43cd6658219b40c9b6b82a6d8519674e"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The status of the API service is healthy, and the status id is ST-c65843."
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "perm.write_allow",
+   "block": "permissions",
+   "title": "Allowing a write tool runs it exactly once",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 10.72,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "['delete_record']"
+    },
+    {
+     "name": "tool ran once",
+     "ok": true,
+     "detail": "['R-c48fe3']"
+    },
+    {
+     "name": "right record",
+     "ok": true,
+     "detail": "['R-c48fe3']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 15726,
+   "output_tokens": 323,
+   "run_ids": [
+    "ba3400bf3e80410596c7a07d4a7647e5"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The record R-c48fe3 has been deleted as requested."
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "perm.write_deny",
+   "block": "permissions",
+   "title": "Denying a write tool stops it from running",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.66,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "[('delete_record', {'record_id': 'R-4a9542'})]"
+    },
+    {
+     "name": "tool did NOT run",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5188,
+   "output_tokens": 196,
+   "run_ids": [
+    "50b14e3946124f7892a003c3aa2ed8d6"
+   ],
+   "evidence": {
+    "text": "gpt41mini: Confirmation denied. The action was not run.",
+    "asked": [
+     [
+      "delete_record",
+      {
+       "record_id": "R-4a9542"
+      }
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 2
+  }
+ ]
+}

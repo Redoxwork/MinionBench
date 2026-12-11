@@ -1,0 +1,225 @@
+diff --git a/src/openminion/modules/brain/execution/runtime/closure/evaluator.py b/src/openminion/modules/brain/execution/runtime/closure/evaluator.py
+index 2cd231fb..fc14e016 100644
+--- a/src/openminion/modules/brain/execution/runtime/closure/evaluator.py
++++ b/src/openminion/modules/brain/execution/runtime/closure/evaluator.py
+@@ -101,10 +101,11 @@ def evaluate_turn_closure(
+             judgment=judgment,
+             active_plan=active_plan,
+         )
+-        _validate_closure_memory_use_refs(
++        judgment = _validate_closure_memory_use_refs(
+             state=state,
+             judgment=judgment,
+             llm_call_id=context.llm_call_id,
++            logger=logger,
+         )
+         _emit_closure_completed(
+             state=state,
+@@ -376,19 +377,53 @@ def _validate_closure_memory_use_refs(
+     state: WorkingState,
+     judgment: ClosureJudgment,
+     llm_call_id: str,
+-) -> None:
+-    if judgment.memory_use_refs and not (
++    logger: CanonicalEventLogger | None = None,
++) -> ClosureJudgment:
++    """Keep only the memory_use_refs this closure call can prove.
++
++    The refs are attribution claims written by the judge model. A claim that
++    names memory outside ``decision_memory_refs``, names another producer, or
++    comes with a non-closing verdict must never reach memory feedback. It is
++    not, however, evidence that the turn failed, so the invalid claims are
++    dropped and reported instead of discarding the verdict.
++    """
++    refs = list(judgment.memory_use_refs)
++    if not refs:
++        return judgment
++    closing = bool(
+         judgment.satisfied
+         and judgment.next_action == BRAIN_DISPOSITION_CLOSE
+         and judgment.final_answer
+-    ):
+-        raise ValueError("judge memory use requires a closing final answer")
++    )
+     allowed = set(state.decision_memory_refs)
+-    for ref in judgment.memory_use_refs:
+-        if ref.record_id not in allowed:
+-            raise ValueError("judge memory use references unavailable memory")
+-        if ref.producer_kind != "model" or ref.producer_id != llm_call_id:
+-            raise ValueError("judge memory use producer does not match closure call")
++    kept = []
++    dropped: dict[str, int] = {}
++    for ref in refs:
++        if not closing:
++            reason = "not_closing"
++        elif ref.record_id not in allowed:
++            reason = "unavailable_memory"
++        elif ref.producer_kind != "model" or ref.producer_id != llm_call_id:
++            reason = "producer_mismatch"
++        else:
++            kept.append(ref)
++            continue
++        dropped[reason] = dropped.get(reason, 0) + 1
++    if not dropped:
++        return judgment
++    if logger is not None:
++        logger.emit(
++            "brain.closure.memory_use_refs_dropped",
++            {
++                "llm_call_id": llm_call_id,
++                "kept": len(kept),
++                "dropped": sum(dropped.values()),
++                "reasons": dict(sorted(dropped.items())),
++            },
++            trace_id=state.trace_id,
++            status="warning",
++        )
++    return judgment.model_copy(update={"memory_use_refs": kept})
+ 
+ 
+ def _normalize_closure_judgment(raw: Any) -> ClosureJudgment:
+diff --git a/tests/brain/test_memory_use_attribution.py b/tests/brain/test_memory_use_attribution.py
+index ee10e7c0..14e91975 100644
+--- a/tests/brain/test_memory_use_attribution.py
++++ b/tests/brain/test_memory_use_attribution.py
+@@ -217,55 +217,108 @@ def test_closure_memory_use_receives_success_feedback() -> None:
+     ]
+ 
+ 
+-def test_closure_memory_use_must_match_available_context() -> None:
+-    state = SimpleNamespace(decision_memory_refs=["available-memory"])
++def _ref(record_id: str, producer_id: str = "judge-1") -> dict[str, str]:
++    return {
++        "record_id": record_id,
++        "use_kind": "cited",
++        "producer_kind": "model",
++        "producer_id": producer_id,
++    }
++
++
++class _Events:
++    def __init__(self) -> None:
++        self.events: list[tuple[str, dict]] = []
++
++    def emit(self, name: str, payload: dict, **_kwargs: object) -> None:
++        self.events.append((name, payload))
++
++
++def test_closure_memory_use_drops_unavailable_memory() -> None:
++    state = SimpleNamespace(decision_memory_refs=["available-memory"], trace_id="t-1")
+     judgment = ClosureJudgment(
+         satisfied=True,
+         next_action="close",
+         final_answer="Answer grounded in memory.",
+-        memory_use_refs=[
+-            {
+-                "record_id": "other-memory",
+-                "use_kind": "cited",
+-                "producer_kind": "model",
+-                "producer_id": "judge-1",
+-            }
+-        ],
++        memory_use_refs=[_ref("other-memory"), _ref("available-memory")],
+     )
++    events = _Events()
+ 
+-    with pytest.raises(
+-        ValueError,
+-        match="judge memory use references unavailable memory",
+-    ):
+-        _validate_closure_memory_use_refs(
+-            state=state,
+-            judgment=judgment,
+-            llm_call_id="judge-1",
++    result = _validate_closure_memory_use_refs(
++        state=state,
++        judgment=judgment,
++        llm_call_id="judge-1",
++        logger=events,
++    )
++
++    assert [ref.record_id for ref in result.memory_use_refs] == ["available-memory"]
++    assert result.final_answer == "Answer grounded in memory."
++    assert result.next_action == "close"
++    assert events.events == [
++        (
++            "brain.closure.memory_use_refs_dropped",
++            {
++                "llm_call_id": "judge-1",
++                "kept": 1,
++                "dropped": 1,
++                "reasons": {"unavailable_memory": 1},
++            },
+         )
++    ]
+ 
+ 
+-def test_closure_memory_use_must_match_closure_call() -> None:
+-    state = SimpleNamespace(decision_memory_refs=["available-memory"])
++def test_closure_memory_use_drops_foreign_producer() -> None:
++    state = SimpleNamespace(decision_memory_refs=["available-memory"], trace_id="t-1")
+     judgment = ClosureJudgment(
+         satisfied=True,
+         next_action="close",
+         final_answer="Answer grounded in memory.",
+-        memory_use_refs=[
+-            {
+-                "record_id": "available-memory",
+-                "use_kind": "used",
+-                "producer_kind": "model",
+-                "producer_id": "other-call",
+-            }
+-        ],
++        memory_use_refs=[_ref("available-memory", producer_id="other-call")],
+     )
+ 
+-    with pytest.raises(
+-        ValueError,
+-        match="judge memory use producer does not match closure call",
+-    ):
++    result = _validate_closure_memory_use_refs(
++        state=state,
++        judgment=judgment,
++        llm_call_id="judge-1",
++    )
++
++    assert result.memory_use_refs == []
++    assert result.satisfied is True
++
++
++def test_closure_memory_use_drops_refs_on_non_closing_verdict() -> None:
++    state = SimpleNamespace(decision_memory_refs=["available-memory"], trace_id="t-1")
++    judgment = ClosureJudgment(
++        satisfied=False,
++        next_action="continue",
++        final_answer=None,
++        memory_use_refs=[_ref("available-memory")],
++    )
++
++    result = _validate_closure_memory_use_refs(
++        state=state,
++        judgment=judgment,
++        llm_call_id="judge-1",
++    )
++
++    assert result.memory_use_refs == []
++    assert result.next_action == "continue"
++
++
++def test_closure_memory_use_valid_refs_are_unchanged() -> None:
++    state = SimpleNamespace(decision_memory_refs=["available-memory"], trace_id="t-1")
++    judgment = ClosureJudgment(
++        satisfied=True,
++        next_action="close",
++        final_answer="Answer grounded in memory.",
++        memory_use_refs=[_ref("available-memory")],
++    )
++
++    assert (
+         _validate_closure_memory_use_refs(
+             state=state,
+             judgment=judgment,
+             llm_call_id="judge-1",
+         )
++        is judgment
++    )

@@ -1,0 +1,1236 @@
+{
+ "run_id": "20261211T131112Z",
+ "label": "unpatched-F10",
+ "created_at": "2026-12-11T13:16:16.635132+00:00",
+ "duration_s": 304.5,
+ "openminion_version": "0.1.26",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "default_agent": "gemma4",
+ "agents": {
+  "gpt41mini": {
+   "model": "openai/gpt-4.1-mini"
+  }
+ },
+ "repeat": 2,
+ "results": [
+  {
+   "test_id": "mdl.agent_identity",
+   "block": "models",
+   "title": "The run reports the agent profile it ran on",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 4.79,
+   "checks": [
+    {
+     "name": "metadata.agent matches agent_id",
+     "ok": true,
+     "detail": "gpt41mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 10305,
+   "output_tokens": 141,
+   "run_ids": [
+    "3d307cc7753c448ebd63f2fba9a28030"
+   ],
+   "evidence": {
+    "reported_agent": "gpt41mini"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "mdl.bad_model",
+   "block": "models",
+   "title": "An unknown model id raises a typed ProviderError",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.96,
+   "checks": [
+    {
+     "name": "ProviderError raised",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "error has a code",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": "",
+   "model": "",
+   "provider": "",
+   "llm_calls": 0,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "run_ids": [],
+   "evidence": {
+    "code": "PROVIDER_ERROR",
+    "message": "PROVIDER_ERROR: The configured model provider failed before it could return a decision (openrouter request failed with HTTP 400: nonexistent/minionbench-model is not a valid model ID). Please retry or switch models."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "mdl.model_reported",
+   "block": "models",
+   "title": "The run reports which provider model actually served it",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 5.01,
+   "checks": [
+    {
+     "name": "metadata.model names the provider model",
+     "ok": false,
+     "detail": "reported=brain-orchestrator configured=openai/gpt-4.1-mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 10295,
+   "output_tokens": 105,
+   "run_ids": [
+    "bd905f339e714a6bb55b2b89edc0d0de"
+   ],
+   "evidence": {
+    "expected": "openai/gpt-4.1-mini",
+    "reported": "brain-orchestrator",
+    "cause": "known_finding"
+   },
+   "finding": "F-09",
+   "attempt": 1
+  },
+  {
+   "test_id": "mdl.no_markup_leak",
+   "block": "models",
+   "title": "Replies after a tool call contain no raw tool-call markup",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 22.8,
+   "checks": [
+    {
+     "name": "no raw tool-call markup",
+     "ok": true,
+     "detail": "['gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.', 'gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.']"
+    },
+    {
+     "name": "answers grounded in tool",
+     "ok": false,
+     "detail": ""
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 16,
+   "tool_calls": 2,
+   "input_tokens": 32782,
+   "output_tokens": 780,
+   "run_ids": [
+    "bf102c783d3b4d0183c2e82c0a3a5f4d",
+    "89572c4aff094e678fdeb17d7d803e25"
+   ],
+   "evidence": {
+    "texts": [
+     "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+     "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    ],
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use references unavailable memory",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:389 _validate_closure_memory_use_refs"
+      ]
+     },
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use requires a closing final answer",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:385 _validate_closure_memory_use_refs"
+      ]
+     }
+    ],
+    "cause": "closure_judge"
+   },
+   "finding": "F-03",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.chained",
+   "block": "tools",
+   "title": "Two tools chained: output of the first feeds the second",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 14.57,
+   "checks": [
+    {
+     "name": "lookup called",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U87617b']}"
+    },
+    {
+     "name": "balance called with exact id",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U87617b']}"
+    },
+    {
+     "name": "final answer quotes the statement ref",
+     "ok": false,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 2,
+   "input_tokens": 20397,
+   "output_tokens": 543,
+   "run_ids": [
+    "5dc25dc4393946e3ae0bbdf613e104de"
+   ],
+   "evidence": {
+    "text": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+    "calls": {
+     "lookup": [
+      "redox"
+     ],
+     "balance": [
+      "U87617b"
+     ]
+    },
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use requires a closing final answer",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:385 _validate_closure_memory_use_refs"
+      ]
+     }
+    ],
+    "cause": "closure_judge"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.forced",
+   "block": "tools",
+   "title": "forced_tools makes the first call hit the named tool",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 15.76,
+   "checks": [
+    {
+     "name": "tool executed",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "tool executed once",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": false,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16186,
+   "output_tokens": 503,
+   "run_ids": [
+    "8341dea112d74c398277797f1a5ff289"
+   ],
+   "evidence": {
+    "text": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+    "tool_args": [
+     "B7"
+    ],
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use references unavailable memory",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:389 _validate_closure_memory_use_refs"
+      ]
+     }
+    ],
+    "cause": "closure_judge"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.grounded_live_data",
+   "block": "tools",
+   "title": "A tool that returns live data is trusted (no freshness-guard refusal)",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 13.25,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['Abuja']"
+    },
+    {
+     "name": "no freshness refusal",
+     "ok": true,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    },
+    {
+     "name": "answer uses tool reading",
+     "ok": false,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16660,
+   "output_tokens": 378,
+   "run_ids": [
+    "0d18ce8f5397464aae015e8cbbb77c5a"
+   ],
+   "evidence": {
+    "text": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use requires a closing final answer",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:385 _validate_closure_memory_use_refs"
+      ]
+     }
+    ],
+    "cause": "closure_judge"
+   },
+   "finding": "F-06",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.model_choice",
+   "block": "tools",
+   "title": "The model decides to call a tool it needs",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 12.54,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "right argument",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gpt41mini: The vault code for room C3 is VC-052efe."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16254,
+   "output_tokens": 373,
+   "run_ids": [
+    "000fb045df634582a6905e9ec2e6d1cc"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The vault code for room C3 is VC-052efe."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.restraint",
+   "block": "tools",
+   "title": "The model skips a tool it does not need",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 4.53,
+   "checks": [
+    {
+     "name": "no unnecessary tool call",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "correct answer",
+     "ok": true,
+     "detail": "gpt41mini: 42"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5180,
+   "output_tokens": 129,
+   "run_ids": [
+    "2ae19fb853164586a6eed65a39b9e938"
+   ],
+   "evidence": {
+    "text": "gpt41mini: 42"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.typed_args",
+   "block": "tools",
+   "title": "Typed int and Literal arguments arrive correctly",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 15.6,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "amount is int 2500",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "currency is NGN",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 19209,
+   "output_tokens": 606,
+   "run_ids": [
+    "35a6da4ffaf04a698d18d3ad673b08b2"
+   ],
+   "evidence": {
+    "args": [
+     [
+      2500,
+      "NGN"
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.pause_then_yes",
+   "block": "permissions",
+   "title": "Without a callback the turn pauses; replying 'yes' on the thread runs the tool",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 8.64,
+   "checks": [
+    {
+     "name": "turn paused for confirmation",
+     "ok": true,
+     "detail": "policy_confirmation_prompt"
+    },
+    {
+     "name": "tool did not run before yes",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "tool ran after yes",
+     "ok": true,
+     "detail": "['R-311ab1']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 1,
+   "input_tokens": 7461,
+   "output_tokens": 284,
+   "run_ids": [
+    "391cc251a3fc44678531556419c5c7f9",
+    "960bfdccf66146bd9a8c2a8247be388e"
+   ],
+   "evidence": {
+    "prompt": "gpt41mini: Policy confirmation required.\ndelete_record\nRisk: write\nSide effects: local\nReversibility: unknown\nReason: UNKNOWN_REVERSIBILITY\nChoices: allow_once, allow_session, deny\nReply exactly yes or allow_once to allow once, session or allow_session to allow this tool for the session, or no or deny to cancel.",
+    "after_yes": "gpt41mini: State machine error: RUNTIME_ERROR: judge memory use requires a closing final answer"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.readonly_no_prompt",
+   "block": "permissions",
+   "title": "A READ_ONLY tool runs without asking for approval",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 12.16,
+   "checks": [
+    {
+     "name": "tool ran",
+     "ok": true,
+     "detail": "['api']"
+    },
+    {
+     "name": "no approval asked",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "reply grounded",
+     "ok": true,
+     "detail": "gpt41mini: The api service is currently healthy, and its status ID is ST-905d6f."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16310,
+   "output_tokens": 375,
+   "run_ids": [
+    "73a19098b58a4eaca96121af1cd7566e"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The api service is currently healthy, and its status ID is ST-905d6f."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_allow",
+   "block": "permissions",
+   "title": "Allowing a write tool runs it exactly once",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 13.59,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "['delete_record']"
+    },
+    {
+     "name": "tool ran once",
+     "ok": true,
+     "detail": "['R-07b54f']"
+    },
+    {
+     "name": "right record",
+     "ok": true,
+     "detail": "['R-07b54f']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 18029,
+   "output_tokens": 380,
+   "run_ids": [
+    "9699a55560dc4a4c90a3c9dbff773bfe"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The record with ID R-07b54f has been permanently deleted. If you need any more assistance, just let me know!"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_deny",
+   "block": "permissions",
+   "title": "Denying a write tool stops it from running",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 7.64,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "[('delete_record', {'record_id': 'R-b61104'})]"
+    },
+    {
+     "name": "tool did NOT run",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5136,
+   "output_tokens": 185,
+   "run_ids": [
+    "fa73f555c3844db1a8da4e8551591f8c"
+   ],
+   "evidence": {
+    "text": "gpt41mini: Confirmation denied. The action was not run.",
+    "asked": [
+     [
+      "delete_record",
+      {
+       "record_id": "R-b61104"
+      }
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "mdl.agent_identity",
+   "block": "models",
+   "title": "The run reports the agent profile it ran on",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 4.03,
+   "checks": [
+    {
+     "name": "metadata.agent matches agent_id",
+     "ok": true,
+     "detail": "gpt41mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 10279,
+   "output_tokens": 92,
+   "run_ids": [
+    "c22f8823adbe414a8391f96f592d2aac"
+   ],
+   "evidence": {
+    "reported_agent": "gpt41mini"
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "mdl.bad_model",
+   "block": "models",
+   "title": "An unknown model id raises a typed ProviderError",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.74,
+   "checks": [
+    {
+     "name": "ProviderError raised",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "error has a code",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": "",
+   "model": "",
+   "provider": "",
+   "llm_calls": 0,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "run_ids": [],
+   "evidence": {
+    "code": "PROVIDER_ERROR",
+    "message": "PROVIDER_ERROR: The configured model provider failed before it could return a decision (openrouter request failed with HTTP 400: nonexistent/minionbench-model is not a valid model ID). Please retry or switch models."
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "mdl.model_reported",
+   "block": "models",
+   "title": "The run reports which provider model actually served it",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 4.17,
+   "checks": [
+    {
+     "name": "metadata.model names the provider model",
+     "ok": false,
+     "detail": "reported=brain-orchestrator configured=openai/gpt-4.1-mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 3,
+   "tool_calls": 0,
+   "input_tokens": 10275,
+   "output_tokens": 92,
+   "run_ids": [
+    "ab94153053bc44a392469d7a838b452b"
+   ],
+   "evidence": {
+    "expected": "openai/gpt-4.1-mini",
+    "reported": "brain-orchestrator",
+    "cause": "known_finding"
+   },
+   "finding": "F-09",
+   "attempt": 2
+  },
+  {
+   "test_id": "mdl.no_markup_leak",
+   "block": "models",
+   "title": "Replies after a tool call contain no raw tool-call markup",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 24.75,
+   "checks": [
+    {
+     "name": "no raw tool-call markup",
+     "ok": true,
+     "detail": "['gpt41mini: The locker code for the Abuja office is LK-3f1c39.', 'gpt41mini: The locker code for the office located in Lagos is LK-3f1c39.']"
+    },
+    {
+     "name": "answers grounded in tool",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 17,
+   "tool_calls": 2,
+   "input_tokens": 35097,
+   "output_tokens": 833,
+   "run_ids": [
+    "17bc711e058140309f42c25cc31be985",
+    "44de996efe004d58aff002c669bd2e0f"
+   ],
+   "evidence": {
+    "texts": [
+     "gpt41mini: The locker code for the Abuja office is LK-3f1c39.",
+     "gpt41mini: The locker code for the office located in Lagos is LK-3f1c39."
+    ]
+   },
+   "finding": "F-03",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.chained",
+   "block": "tools",
+   "title": "Two tools chained: output of the first feeds the second",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 12.45,
+   "checks": [
+    {
+     "name": "lookup called",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U40f010']}"
+    },
+    {
+     "name": "balance called with exact id",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U40f010']}"
+    },
+    {
+     "name": "final answer quotes the statement ref",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current finance answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 10,
+   "tool_calls": 2,
+   "input_tokens": 22711,
+   "output_tokens": 339,
+   "run_ids": [
+    "2e8e86609f264f35a9e2ea3e3ffc6a44"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I couldn't provide a grounded current finance answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+    "calls": {
+     "lookup": [
+      "redox"
+     ],
+     "balance": [
+      "U40f010"
+     ]
+    },
+    "cause": "freshness_guard"
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.forced",
+   "block": "tools",
+   "title": "forced_tools makes the first call hit the named tool",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 13.79,
+   "checks": [
+    {
+     "name": "tool executed",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "tool executed once",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": false,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16187,
+   "output_tokens": 402,
+   "run_ids": [
+    "be7569923cd04eaab97de4e25a5f8a07"
+   ],
+   "evidence": {
+    "text": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+    "tool_args": [
+     "B7"
+    ],
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use references unavailable memory",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:389 _validate_closure_memory_use_refs"
+      ]
+     }
+    ],
+    "cause": "closure_judge"
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.grounded_live_data",
+   "block": "tools",
+   "title": "A tool that returns live data is trusted (no freshness-guard refusal)",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 11.22,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['Abuja']"
+    },
+    {
+     "name": "no freshness refusal",
+     "ok": true,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    },
+    {
+     "name": "answer uses tool reading",
+     "ok": false,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16672,
+   "output_tokens": 385,
+   "run_ids": [
+    "87c8e0f9586241299825536115745c6d"
+   ],
+   "evidence": {
+    "text": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use requires a closing final answer",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:385 _validate_closure_memory_use_refs"
+      ]
+     }
+    ],
+    "cause": "closure_judge"
+   },
+   "finding": "F-06",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.model_choice",
+   "block": "tools",
+   "title": "The model decides to call a tool it needs",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 12.07,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "right argument",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": false,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16306,
+   "output_tokens": 438,
+   "run_ids": [
+    "344c42c069a645e6a02b743a1a831e9a"
+   ],
+   "evidence": {
+    "text": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use references unavailable memory",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:389 _validate_closure_memory_use_refs"
+      ]
+     }
+    ],
+    "cause": "closure_judge"
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.restraint",
+   "block": "tools",
+   "title": "The model skips a tool it does not need",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.99,
+   "checks": [
+    {
+     "name": "no unnecessary tool call",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "correct answer",
+     "ok": true,
+     "detail": "gpt41mini: 42"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5192,
+   "output_tokens": 117,
+   "run_ids": [
+    "ff85d9ff8bf14e0792396c85445a9116"
+   ],
+   "evidence": {
+    "text": "gpt41mini: 42"
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "tool.typed_args",
+   "block": "tools",
+   "title": "Typed int and Literal arguments arrive correctly",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 15.01,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "amount is int 2500",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "currency is NGN",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16640,
+   "output_tokens": 482,
+   "run_ids": [
+    "64f4d498dc1e4331897b164b7988b45b"
+   ],
+   "evidence": {
+    "args": [
+     [
+      2500,
+      "NGN"
+     ]
+    ],
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use requires a closing final answer",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:385 _validate_closure_memory_use_refs"
+      ]
+     }
+    ]
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "perm.pause_then_yes",
+   "block": "permissions",
+   "title": "Without a callback the turn pauses; replying 'yes' on the thread runs the tool",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 7.48,
+   "checks": [
+    {
+     "name": "turn paused for confirmation",
+     "ok": true,
+     "detail": "policy_confirmation_prompt"
+    },
+    {
+     "name": "tool did not run before yes",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "tool ran after yes",
+     "ok": true,
+     "detail": "['R-47a962']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 1,
+   "input_tokens": 7473,
+   "output_tokens": 256,
+   "run_ids": [
+    "c286faced1944d068ea03f4b18a764f4",
+    "f91d913045f54f33913717885b7cf187"
+   ],
+   "evidence": {
+    "prompt": "gpt41mini: Policy confirmation required.\ndelete_record\nRisk: write\nSide effects: local\nReversibility: unknown\nReason: UNKNOWN_REVERSIBILITY\nChoices: allow_once, allow_session, deny\nReply exactly yes or allow_once to allow once, session or allow_session to allow this tool for the session, or no or deny to cancel.",
+    "after_yes": "gpt41mini: The record with ID R-47a962 has been permanently deleted."
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "perm.readonly_no_prompt",
+   "block": "permissions",
+   "title": "A READ_ONLY tool runs without asking for approval",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 11.59,
+   "checks": [
+    {
+     "name": "tool ran",
+     "ok": true,
+     "detail": "['api']"
+    },
+    {
+     "name": "no approval asked",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "reply grounded",
+     "ok": true,
+     "detail": "gpt41mini: The status of the api service is healthy, and its status ID is ST-2efa49."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16361,
+   "output_tokens": 418,
+   "run_ids": [
+    "312ef21c1aef4ac3bf2b783bd4283012"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The status of the api service is healthy, and its status ID is ST-2efa49."
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "perm.write_allow",
+   "block": "permissions",
+   "title": "Allowing a write tool runs it exactly once",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 13.38,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "['delete_record']"
+    },
+    {
+     "name": "tool ran once",
+     "ok": true,
+     "detail": "['R-0207ec']"
+    },
+    {
+     "name": "right record",
+     "ok": true,
+     "detail": "['R-0207ec']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 15811,
+   "output_tokens": 496,
+   "run_ids": [
+    "5c9499143ab346f4b54460e1a31105a0"
+   ],
+   "evidence": {
+    "text": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use requires a closing final answer",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:385 _validate_closure_memory_use_refs"
+      ]
+     }
+    ]
+   },
+   "finding": "",
+   "attempt": 2
+  },
+  {
+   "test_id": "perm.write_deny",
+   "block": "permissions",
+   "title": "Denying a write tool stops it from running",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.51,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "[('delete_record', {'record_id': 'R-5537e0'})]"
+    },
+    {
+     "name": "tool did NOT run",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5150,
+   "output_tokens": 196,
+   "run_ids": [
+    "299ccbfb3a564462b566545b65e91977"
+   ],
+   "evidence": {
+    "text": "gpt41mini: Confirmation denied. The action was not run.",
+    "asked": [
+     [
+      "delete_record",
+      {
+       "record_id": "R-5537e0"
+      }
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 2
+  }
+ ]
+}

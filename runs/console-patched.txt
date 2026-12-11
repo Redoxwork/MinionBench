@@ -1,0 +1,38 @@
+MinionBench: 1 agent(s): gpt41mini
+[ gpt41mini] PASS mdl.agent_identity              4.2s  
+[ gpt41mini] PASS mdl.bad_model                   6.5s  
+[ gpt41mini] FAIL mdl.model_reported              3.8s  metadata.model names the provider model
+[ gpt41mini] PASS mdl.no_markup_leak             30.2s  
+[ gpt41mini] FAIL tool.chained                   13.3s  final answer quotes the statement ref
+[ gpt41mini] FAIL tool.forced                    12.8s  reply grounded in tool output
+[ gpt41mini] FAIL tool.grounded_live_data        12.1s  no freshness refusal, answer uses tool reading
+[ gpt41mini] PASS tool.model_choice              11.4s  
+[ gpt41mini] PASS tool.restraint                  5.3s  
+[ gpt41mini] PASS tool.typed_args                14.2s  
+[ gpt41mini] PASS perm.pause_then_yes             8.8s  
+[ gpt41mini] PASS perm.readonly_no_prompt        11.9s  
+[ gpt41mini] PASS perm.write_allow               13.8s  
+[ gpt41mini] PASS perm.write_deny                 5.9s  
+[ gpt41mini] PASS mdl.agent_identity              4.1s  
+[ gpt41mini] PASS mdl.bad_model                   6.0s  
+[ gpt41mini] FAIL mdl.model_reported              4.3s  metadata.model names the provider model
+[ gpt41mini] FAIL mdl.no_markup_leak             27.5s  answers grounded in tool
+[ gpt41mini] FAIL tool.chained                   14.0s  final answer quotes the statement ref
+[ gpt41mini] PASS tool.forced                    11.2s  
+[ gpt41mini] FAIL tool.grounded_live_data        12.7s  no freshness refusal, answer uses tool reading
+[ gpt41mini] PASS tool.model_choice              12.6s  
+[ gpt41mini] PASS tool.restraint                  4.8s  
+[ gpt41mini] PASS tool.typed_args                15.7s  
+[ gpt41mini] PASS perm.pause_then_yes             9.8s  
+[ gpt41mini] PASS perm.readonly_no_prompt        12.7s  
+[ gpt41mini] PASS perm.write_allow               10.7s  
+[ gpt41mini] PASS perm.write_deny                 5.7s  
+
+block            gpt41mini
+models                 5/8
+tools                 7/12
+permissions            8/8
+--------------------------
+gpt41mini    20/28 pass (71%)  median 11.39s  198 llm calls  417,764 tokens  ~$0.178
+
+saved runs/20261211T130132Z.json

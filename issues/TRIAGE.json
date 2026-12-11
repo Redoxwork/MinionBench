@@ -1,0 +1,19 @@
+{
+ "headline": "MinionBench Results for OpenMinion: Significant Issues with Freshness Guard, Task Context, and Output Format",
+ "regressions": [
+  "mdl.no_markup_leak_gemma4",
+  "tool.chained_gemma4",
+  "tool.model_choice_gpt41mini",
+  "sess.resume_gpt41mini"
+ ],
+ "top_findings": [
+  "F-06",
+  "F-11",
+  "F-03"
+ ],
+ "drafted": [
+  "F-06",
+  "F-11",
+  "F-03"
+ ]
+}
