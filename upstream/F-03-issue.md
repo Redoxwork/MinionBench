@@ -49,4 +49,4 @@ The same prompt on a plain `Agent(agent_id="gemma4")` returns `'gemma4: ok'`, so
 1. Add `<\|tool_call>`, `<tool_call\|>` and `^\s*call:[\w.-]+\{` to the raw-markup detectors, so the existing leak handling triggers.
 2. Parse `call:NAME{...}` into a `ProviderToolCall` by normalising bare keys and quotes to JSON, so the `respond` call is executed instead of shown.
 
-Found with MinionBench (Cortensor Hackathon #5): https://github.com/Redoxwork/minionbench
+Found with MinionBench (Cortensor Hackathon #5): https://github.com/Redoxwork/MinionBench

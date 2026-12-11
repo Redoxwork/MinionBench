@@ -72,4 +72,4 @@ Tests: the two existing `pytest.raises` tests become drop tests (unavailable mem
 
 Related: #1021 (symptom), #905 (fail-closed design), #925 (another verdict-voiding validation).
 
-Found with MinionBench (Cortensor Hackathon #5): https://github.com/Redoxwork/minionbench
+Found with MinionBench (Cortensor Hackathon #5): https://github.com/Redoxwork/MinionBench

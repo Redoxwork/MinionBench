@@ -48,8 +48,8 @@ tools                  5/6          3/6          4/6
 Python 3.11+.
 
 ```bash
-git clone https://github.com/Redoxwork/minionbench.git
-cd minionbench
+git clone https://github.com/Redoxwork/MinionBench.git
+cd MinionBench
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
 

@@ -7,7 +7,7 @@ explains every failure, and turns the failures into fixes.
 
 **Hackathon:** Cortensor Hackathon #5 (DoraHacks 2418)
 
-**Repo:** https://github.com/Redoxwork/minionbench
+**Repo:** https://github.com/Redoxwork/MinionBench
 
 **Demo video:** _add link_
 
