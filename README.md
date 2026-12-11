@@ -72,7 +72,7 @@ If `CORTENSOR_API_KEY` is set it also adds a `portal` profile on
 
 ```bash
 python -m minionbench list                      # every test and the block it covers
-python -m minionbench run                       # all profiles, all tests (~11 min, ~$0.35)
+python -m minionbench run                       # all profiles, all tests (~14 min, ~$0.35)
 python -m minionbench run --agents gemma4 --only tools,sessions
 python -m minionbench run --repeat 3            # measure flakiness
 python -m minionbench report                    # REPORT.md from runs/latest.json
