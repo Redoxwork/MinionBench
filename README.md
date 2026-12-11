@@ -129,6 +129,19 @@ were already reported upstream by other people; the table says which.
 | F-04 | `result.text` carries a `<agent>: ` prefix | low | confirms #1022 / #567 |
 | F-12 | Short `instructions` ("reply only in JSON") ignored by all 3 models | low | related #811 |
 
+### Fix verification (F-10)
+
+`upstream/F-10-fix.patch` is applied on top of OpenMinion `dev`. Its upstream
+tests: 4604 passed (the 1 failure also fails on `dev` without it).
+
+| | openminion 0.1.26 | + fix |
+|---|---|---|
+| `repro/f10.py --tries 4` (gpt-4.1-mini) | 4/4 turns lost | 0/4 |
+| bench: tools + permissions + models, ×2 | 8/28 closure failures, 18/28 pass | 0/28, 20/28 pass |
+| Bench Analyst run | ends in "closure judgment unavailable" | completes, writes drafts |
+
+The issue texts are in `upstream/`.
+
 Details, code locations and fixes: [`BUILDING_BLOCKS.md`](BUILDING_BLOCKS.md),
 [`WHAT_WE_LEARNED.md`](WHAT_WE_LEARNED.md), and `issues/` for the drafts.
 

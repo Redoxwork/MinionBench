@@ -60,7 +60,9 @@ Same 14 tests (tools, permissions, models) × 2 repeats on `gpt-4.1-mini`:
 | 0.1.26 as released | 8 / 28 (10 swallowed judge exceptions) | 18 / 28 |
 | 0.1.26 + fix below | 0 / 28 | 20 / 28 |
 
-Across a full 3-model bench run on 0.1.26, `closure_judge` was the most common root cause of failures on `gpt-4.1-mini`.
+`repro_f10.py` with 4 tries on `gpt-4.1-mini`: **4/4 turns lost on 0.1.26, 0/4 with the fix.**
+
+On a full 3-model bench run of 0.1.26, `closure_judge` was the largest single runtime cause on `gpt-4.1-mini` (5 of its 16 failures).
 
 ## Proposed fix (PR ready)
 
