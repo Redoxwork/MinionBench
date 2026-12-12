@@ -32,7 +32,7 @@ regressions. A single-file dashboard shows it all.
 
 - 13 reproduced findings, each with a minimal SDK-only repro script. 5 are new; the
   rest confirm or add evidence to existing issues.
-- **Root cause and fix for "closure judgment unavailable" (#1021), filed as #1119:** the judge's
+- **Root cause and fix for "closure judgment unavailable" (#1021), filed as #1119, fix PR [#1120](https://github.com/openminion/openminion/pull/1120):** the judge's
   `memory_use_refs` validation raises and voids finished turns. With our patch the
   failures went from 4/4 to 0/4 in the repro and from 8/28 to 0/28 on the bench.
   Upstream tests: 4604 passed.

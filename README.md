@@ -115,7 +115,7 @@ were already reported upstream by other people; the table says which.
 
 | id | finding | severity | upstream |
 |---|---|---|---|
-| F-10 | Closure judge throws away finished turns over a bad memory citation (`_validate_closure_memory_use_refs`) | high | new: [#1119](https://github.com/openminion/openminion/issues/1119), **fix branch ready** |
+| F-10 | Closure judge throws away finished turns over a bad memory citation (`_validate_closure_memory_use_refs`) | high | new: [#1119](https://github.com/openminion/openminion/issues/1119), fix PR [#1120](https://github.com/openminion/openminion/pull/1120) |
 | F-03 | Gemma 4 tool-call markup (`<\|tool_call>call:respond{…}`) leaks into subagent replies | medium | new |
 | F-09 | `metadata.model` is always `brain-orchestrator`; no field names the real model | medium | new |
 | F-13 | `skill.ingest` prints an admit command that `skill admit` rejects | low | new |
@@ -130,6 +130,8 @@ were already reported upstream by other people; the table says which.
 | F-12 | Short `instructions` ("reply only in JSON") ignored by all 3 models | low | related #811 |
 
 ### Fix verification (F-10)
+
+Opened upstream as [openminion#1120](https://github.com/openminion/openminion/pull/1120).
 
 `upstream/F-10-fix.patch` is applied on top of OpenMinion `dev`. Its upstream
 tests: 4604 passed (the 1 failure also fails on `dev` without it).
