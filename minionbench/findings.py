@@ -128,7 +128,7 @@ FINDINGS: dict[str, dict] = {
         "fix": "Add provider_model (and per-purpose model ids) to run metadata.",
     },
     "F-10": {
-        "upstream": "new root cause for #1021 (symptom) under #905's fail-closed design; fix PR prepared",
+        "upstream": "filed as #1119 (root cause of #1021); fix branch ready",
         "title": "Closure judge throws away finished turns over a bad memory citation",
         "block": "execution",
         "severity": "high",

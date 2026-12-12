@@ -1,6 +1,6 @@
 **Title:** brain(closure): drop unprovable judge memory_use_refs instead of voiding the verdict
 
-Fixes #ISSUE_NUMBER
+Fixes #1119
 
 ## What
 

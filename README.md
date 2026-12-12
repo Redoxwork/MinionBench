@@ -115,7 +115,7 @@ were already reported upstream by other people; the table says which.
 
 | id | finding | severity | upstream |
 |---|---|---|---|
-| F-10 | Closure judge throws away finished turns over a bad memory citation (`_validate_closure_memory_use_refs`) | high | new, **fix PR ready** |
+| F-10 | Closure judge throws away finished turns over a bad memory citation (`_validate_closure_memory_use_refs`) | high | new: [#1119](https://github.com/openminion/openminion/issues/1119), **fix branch ready** |
 | F-03 | Gemma 4 tool-call markup (`<\|tool_call>call:respond{…}`) leaks into subagent replies | medium | new |
 | F-09 | `metadata.model` is always `brain-orchestrator`; no field names the real model | medium | new |
 | F-13 | `skill.ingest` prints an admit command that `skill admit` rejects | low | new |
