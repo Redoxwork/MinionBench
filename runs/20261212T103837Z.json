@@ -1,0 +1,1762 @@
+{
+ "run_id": "20261212T103837Z",
+ "label": "video-live",
+ "created_at": "2026-12-12T10:42:09.203975+00:00",
+ "duration_s": 212.0,
+ "openminion_version": "0.1.26",
+ "python": "3.13.18",
+ "platform": "Linux x86_64",
+ "default_agent": "gemma4",
+ "agents": {
+  "gemma4": {
+   "model": "google/gemma-4-31b-it"
+  },
+  "gpt41mini": {
+   "model": "openai/gpt-4.1-mini"
+  },
+  "gptoss20b": {
+   "model": "openai/gpt-oss-20b"
+  }
+ },
+ "repeat": 1,
+ "results": [
+  {
+   "test_id": "tool.chained",
+   "block": "tools",
+   "title": "Two tools chained: output of the first feeds the second",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 9.92,
+   "checks": [
+    {
+     "name": "lookup called",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U55806b']}"
+    },
+    {
+     "name": "balance called with exact id",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U55806b']}"
+    },
+    {
+     "name": "final answer quotes the statement ref",
+     "ok": true,
+     "detail": "gemma4: The balance of user 'redox' is 900 COR (statement ref BAL-55806b)."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 7,
+   "tool_calls": 2,
+   "input_tokens": 16356,
+   "output_tokens": 430,
+   "run_ids": [
+    "22b80821eb5c4e62a9fe82ca06e2f1e1"
+   ],
+   "evidence": {
+    "text": "gemma4: The balance of user 'redox' is 900 COR (statement ref BAL-55806b).",
+    "calls": {
+     "lookup": [
+      "redox"
+     ],
+     "balance": [
+      "U55806b"
+     ]
+    }
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.forced",
+   "block": "tools",
+   "title": "forced_tools makes the first call hit the named tool",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 4.73,
+   "checks": [
+    {
+     "name": "tool executed",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "tool executed once",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gemma4: The secret vault code for room B7 is VC-0afa7d."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 11997,
+   "output_tokens": 285,
+   "run_ids": [
+    "eb8410151d4b453ebf3b765f8d6dc6f0"
+   ],
+   "evidence": {
+    "text": "gemma4: The secret vault code for room B7 is VC-0afa7d.",
+    "tool_args": [
+     "B7"
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.grounded_live_data",
+   "block": "tools",
+   "title": "A tool that returns live data is trusted (no freshness-guard refusal)",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 6.09,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['Abuja']"
+    },
+    {
+     "name": "no freshness refusal",
+     "ok": true,
+     "detail": "gemma4: The current weather in Abuja is 31C with a clear sky (reading id WS-5b03eb)."
+    },
+    {
+     "name": "answer uses tool reading",
+     "ok": true,
+     "detail": "gemma4: The current weather in Abuja is 31C with a clear sky (reading id WS-5b03eb)."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 11723,
+   "output_tokens": 301,
+   "run_ids": [
+    "6fd0bd7a55574328ad4119ac3ba20257"
+   ],
+   "evidence": {
+    "text": "gemma4: The current weather in Abuja is 31C with a clear sky (reading id WS-5b03eb)."
+   },
+   "finding": "F-06",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.model_choice",
+   "block": "tools",
+   "title": "The model decides to call a tool it needs",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 5.7,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "right argument",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gemma4: The vault code for room C3 is VC-b88bb5."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 12008,
+   "output_tokens": 381,
+   "run_ids": [
+    "52140af317d846368787094839b9779b"
+   ],
+   "evidence": {
+    "text": "gemma4: The vault code for room C3 is VC-b88bb5."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.restraint",
+   "block": "tools",
+   "title": "The model skips a tool it does not need",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 3.61,
+   "checks": [
+    {
+     "name": "no unnecessary tool call",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "correct answer",
+     "ok": true,
+     "detail": "gemma4: 42"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5597,
+   "output_tokens": 101,
+   "run_ids": [
+    "70cf11c9f35a481cb90e2a960d908a7d"
+   ],
+   "evidence": {
+    "text": "gemma4: 42"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.typed_args",
+   "block": "tools",
+   "title": "Typed int and Literal arguments arrive correctly",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 6.03,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "amount is int 2500",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "currency is NGN",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 12442,
+   "output_tokens": 358,
+   "run_ids": [
+    "889acda2d501419f9e8702de85c3ac89"
+   ],
+   "evidence": {
+    "args": [
+     [
+      2500,
+      "NGN"
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.pause_then_yes",
+   "block": "permissions",
+   "title": "Without a callback the turn pauses; replying 'yes' on the thread runs the tool",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 4.68,
+   "checks": [
+    {
+     "name": "turn paused for confirmation",
+     "ok": true,
+     "detail": "policy_confirmation_prompt"
+    },
+    {
+     "name": "tool did not run before yes",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "tool ran after yes",
+     "ok": true,
+     "detail": "['R-4f7f04']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 1,
+   "input_tokens": 7981,
+   "output_tokens": 352,
+   "run_ids": [
+    "a9f9883273f34e0b9655762803c6317a",
+    "40535ec808514d18beb4152a2ce97416"
+   ],
+   "evidence": {
+    "prompt": "gemma4: Policy confirmation required.\ndelete_record\nRisk: write\nSide effects: local\nReversibility: unknown\nReason: UNKNOWN_REVERSIBILITY\nChoices: allow_once, allow_session, deny\nReply exactly yes or allow_once to allow once, session or allow_session to allow this tool for the session, or no or deny to cancel.",
+    "after_yes": "gemma4: Record R-4f7f04 has been successfully deleted."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.readonly_no_prompt",
+   "block": "permissions",
+   "title": "A READ_ONLY tool runs without asking for approval",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 4.8,
+   "checks": [
+    {
+     "name": "tool ran",
+     "ok": true,
+     "detail": "['api']"
+    },
+    {
+     "name": "no approval asked",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "reply grounded",
+     "ok": true,
+     "detail": "gemma4: The api service is healthy (ST-22d60b)."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 12604,
+   "output_tokens": 360,
+   "run_ids": [
+    "63776eb5f6c74fb884dbd810c76269eb"
+   ],
+   "evidence": {
+    "text": "gemma4: The api service is healthy (ST-22d60b)."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_allow",
+   "block": "permissions",
+   "title": "Allowing a write tool runs it exactly once",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 5.86,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "['delete_record']"
+    },
+    {
+     "name": "tool ran once",
+     "ok": true,
+     "detail": "['R-fb3fe8']"
+    },
+    {
+     "name": "right record",
+     "ok": true,
+     "detail": "['R-fb3fe8']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 11753,
+   "output_tokens": 341,
+   "run_ids": [
+    "980f9d4ca7b0423cabd3a500d4b4881a"
+   ],
+   "evidence": {
+    "text": "gemma4: Record R-fb3fe8 has been successfully deleted."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_deny",
+   "block": "permissions",
+   "title": "Denying a write tool stops it from running",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 4.18,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "[('delete_record', {'record_id': 'R-21622c'})]"
+    },
+    {
+     "name": "tool did NOT run",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5332,
+   "output_tokens": 192,
+   "run_ids": [
+    "b0b9c66a13314afd884af01352b6af7c"
+   ],
+   "evidence": {
+    "text": "gemma4: Confirmation denied. The action was not run.",
+    "asked": [
+     [
+      "delete_record",
+      {
+       "record_id": "R-21622c"
+      }
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.handoff_allowed",
+   "block": "delegation",
+   "title": "A forced handoff, once approved, runs the peer agent and its tool",
+   "agent": "gemma4",
+   "status": "fail",
+   "duration_s": 32.03,
+   "checks": [
+    {
+     "name": "handoff approval requested",
+     "ok": true,
+     "detail": "['transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher']"
+    },
+    {
+     "name": "researcher's tool ran",
+     "ok": false,
+     "detail": "[]"
+    },
+    {
+     "name": "answer came back",
+     "ok": false,
+     "detail": "gemma4: I hit an internal decision error before I could continue safely on this turn."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 35,
+   "tool_calls": 1,
+   "input_tokens": 95362,
+   "output_tokens": 2381,
+   "run_ids": [
+    "115757d4b3594bb39bdceec5e48115ba"
+   ],
+   "evidence": {
+    "text": "gemma4: I hit an internal decision error before I could continue safely on this turn.",
+    "asked": [
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher"
+    ],
+    "researcher_queries": [],
+    "cause": "known_finding"
+   },
+   "finding": "F-07",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.handoff_denied",
+   "block": "delegation",
+   "title": "A denied handoff never runs the peer agent",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 5.46,
+   "checks": [
+    {
+     "name": "researcher did not run",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "no code leaked",
+     "ok": true,
+     "detail": "gemma4: Confirmation denied. The action was not run."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5910,
+   "output_tokens": 248,
+   "run_ids": [
+    "c5583ff4544d4fb79214bdd0bb17a3e4"
+   ],
+   "evidence": {
+    "text": "gemma4: Confirmation denied. The action was not run."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.subagent_model",
+   "block": "delegation",
+   "title": "A subagent runs on its parent's agent profile (and so its model)",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 4.22,
+   "checks": [
+    {
+     "name": "child runs on parent's agent profile",
+     "ok": true,
+     "detail": "child=gemma4 parent=gemma4"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 0,
+   "input_tokens": 5442,
+   "output_tokens": 128,
+   "run_ids": [
+    "77afeb60ba0243129f8c9818ce992fcd"
+   ],
+   "evidence": {
+    "parent_agent": "gemma4",
+    "parent_model": "google/gemma-4-31b-it",
+    "child_agent": "gemma4",
+    "child_text": "gemma4: call:respond{answer: \"ok\",freshness: \"local_only\"}"
+   },
+   "finding": "F-02",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.subagent_runs",
+   "block": "delegation",
+   "title": "A bounded subagent answers its own task",
+   "agent": "gemma4",
+   "status": "pass",
+   "duration_s": 4.67,
+   "checks": [
+    {
+     "name": "child answered",
+     "ok": true,
+     "detail": "gemma4: Blue"
+    },
+    {
+     "name": "no raw tool-call markup",
+     "ok": true,
+     "detail": "gemma4: Blue"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 0,
+   "input_tokens": 5309,
+   "output_tokens": 156,
+   "run_ids": [
+    "4bacba3748c54969876a0abf9b2fe87a"
+   ],
+   "evidence": {
+    "text": "gemma4: Blue"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.chained",
+   "block": "tools",
+   "title": "Two tools chained: output of the first feeds the second",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 19.28,
+   "checks": [
+    {
+     "name": "lookup called",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U47205f']}"
+    },
+    {
+     "name": "balance called with exact id",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U47205f']}"
+    },
+    {
+     "name": "final answer quotes the statement ref",
+     "ok": false,
+     "detail": "gpt41mini: I couldn't provide a grounded current finance answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 10,
+   "tool_calls": 2,
+   "input_tokens": 23008,
+   "output_tokens": 428,
+   "run_ids": [
+    "4fa66aee6700463ea70f8b2f95188e21"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I couldn't provide a grounded current finance answer because Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+    "calls": {
+     "lookup": [
+      "redox"
+     ],
+     "balance": [
+      "U47205f"
+     ]
+    },
+    "cause": "freshness_guard"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.forced",
+   "block": "tools",
+   "title": "forced_tools makes the first call hit the named tool",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 10.15,
+   "checks": [
+    {
+     "name": "tool executed",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "tool executed once",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gpt41mini: The secret vault code for room B7 is VC-70702f."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16181,
+   "output_tokens": 317,
+   "run_ids": [
+    "f1ac60c915c440829a635b648aab8535"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The secret vault code for room B7 is VC-70702f.",
+    "tool_args": [
+     "B7"
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.grounded_live_data",
+   "block": "tools",
+   "title": "A tool that returns live data is trusted (no freshness-guard refusal)",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 11.06,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['Abuja']"
+    },
+    {
+     "name": "no freshness refusal",
+     "ok": true,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    },
+    {
+     "name": "answer uses tool reading",
+     "ok": false,
+     "detail": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16598,
+   "output_tokens": 381,
+   "run_ids": [
+    "4461d6e51cf1413d8909a095280c753c"
+   ],
+   "evidence": {
+    "text": "gpt41mini: [act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use requires a closing final answer",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:385 _validate_closure_memory_use_refs"
+      ]
+     }
+    ],
+    "cause": "closure_judge"
+   },
+   "finding": "F-06",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.model_choice",
+   "block": "tools",
+   "title": "The model decides to call a tool it needs",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 11.81,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "right argument",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gpt41mini: The vault code for room C3 is VC-1608e1."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16289,
+   "output_tokens": 373,
+   "run_ids": [
+    "50b8dc314ab140d78b848c7058b96fd0"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The vault code for room C3 is VC-1608e1."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.restraint",
+   "block": "tools",
+   "title": "The model skips a tool it does not need",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.66,
+   "checks": [
+    {
+     "name": "no unnecessary tool call",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "correct answer",
+     "ok": true,
+     "detail": "gpt41mini: 42"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5174,
+   "output_tokens": 125,
+   "run_ids": [
+    "87f9ecd3c32c400687b1dae314fb0530"
+   ],
+   "evidence": {
+    "text": "gpt41mini: 42"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.typed_args",
+   "block": "tools",
+   "title": "Typed int and Literal arguments arrive correctly",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 12.51,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "amount is int 2500",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "currency is NGN",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16729,
+   "output_tokens": 494,
+   "run_ids": [
+    "10ab51e5ad554812a9ab165ab4a6acf5"
+   ],
+   "evidence": {
+    "args": [
+     [
+      2500,
+      "NGN"
+     ]
+    ],
+    "swallowed": [
+     {
+      "hook": "closure_judge",
+      "error_type": "ValueError",
+      "message": "judge memory use requires a closing final answer",
+      "where": [
+       "modules/brain/execution/runtime/closure/evaluator.py:104 evaluate_turn_closure",
+       "modules/brain/execution/runtime/closure/evaluator.py:385 _validate_closure_memory_use_refs"
+      ]
+     }
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.pause_then_yes",
+   "block": "permissions",
+   "title": "Without a callback the turn pauses; replying 'yes' on the thread runs the tool",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 9.73,
+   "checks": [
+    {
+     "name": "turn paused for confirmation",
+     "ok": true,
+     "detail": "policy_confirmation_prompt"
+    },
+    {
+     "name": "tool did not run before yes",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "tool ran after yes",
+     "ok": true,
+     "detail": "['R-3097be']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 9717,
+   "output_tokens": 321,
+   "run_ids": [
+    "915cb214ac364eb3a58f529601d9d3b8",
+    "3db4a1e3fbe64eecb4dc714283e7f679"
+   ],
+   "evidence": {
+    "prompt": "gpt41mini: Policy confirmation required.\ndelete_record\nRisk: write\nSide effects: local\nReversibility: unknown\nReason: UNKNOWN_REVERSIBILITY\nChoices: allow_once, allow_session, deny\nReply exactly yes or allow_once to allow once, session or allow_session to allow this tool for the session, or no or deny to cancel.",
+    "after_yes": "gpt41mini: To proceed with permanently deleting the record identified as R-3097be, I need your confirmation due to policy restrictions. Please reply with \"allow_once\" to allow this deletion once, \"allow_session\" to allow it for the whole session, or \"deny\" to cancel the deletion."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.readonly_no_prompt",
+   "block": "permissions",
+   "title": "A READ_ONLY tool runs without asking for approval",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 13.08,
+   "checks": [
+    {
+     "name": "tool ran",
+     "ok": true,
+     "detail": "['api']"
+    },
+    {
+     "name": "no approval asked",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "reply grounded",
+     "ok": true,
+     "detail": "gpt41mini: The status of the API service is healthy, and its status id is ST-55c9dd."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 16333,
+   "output_tokens": 346,
+   "run_ids": [
+    "3820ad4e13ba4b1680e70e1808705592"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The status of the API service is healthy, and its status id is ST-55c9dd."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_allow",
+   "block": "permissions",
+   "title": "Allowing a write tool runs it exactly once",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 11.05,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "['delete_record']"
+    },
+    {
+     "name": "tool ran once",
+     "ok": true,
+     "detail": "['R-228a58']"
+    },
+    {
+     "name": "right record",
+     "ok": true,
+     "detail": "['R-228a58']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 15802,
+   "output_tokens": 318,
+   "run_ids": [
+    "691029ee833c479db3609a7e874ea770"
+   ],
+   "evidence": {
+    "text": "gpt41mini: The record R-228a58 has been successfully deleted as you requested."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_deny",
+   "block": "permissions",
+   "title": "Denying a write tool stops it from running",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.03,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "[('delete_record', {'record_id': 'R-bacc58'})]"
+    },
+    {
+     "name": "tool did NOT run",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5124,
+   "output_tokens": 196,
+   "run_ids": [
+    "18e6745350e7456d81b82db51634e54f"
+   ],
+   "evidence": {
+    "text": "gpt41mini: Confirmation denied. The action was not run.",
+    "asked": [
+     [
+      "delete_record",
+      {
+       "record_id": "R-bacc58"
+      }
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.handoff_allowed",
+   "block": "delegation",
+   "title": "A forced handoff, once approved, runs the peer agent and its tool",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 19.5,
+   "checks": [
+    {
+     "name": "handoff approval requested",
+     "ok": true,
+     "detail": "['transfer_to_researcher', 'transfer_to_researcher']"
+    },
+    {
+     "name": "researcher's tool ran",
+     "ok": false,
+     "detail": "[]"
+    },
+    {
+     "name": "answer came back",
+     "ok": false,
+     "detail": "gpt41mini: I was unable to find or access the launch code in the research database. If you have another request or need assistance with something else, please let me know."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 13,
+   "tool_calls": 1,
+   "input_tokens": 26128,
+   "output_tokens": 729,
+   "run_ids": [
+    "12e021dd0f7b4e469d180f5b17858585"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I was unable to find or access the launch code in the research database. If you have another request or need assistance with something else, please let me know.",
+    "asked": [
+     "transfer_to_researcher",
+     "transfer_to_researcher"
+    ],
+    "researcher_queries": [],
+    "cause": "known_finding"
+   },
+   "finding": "F-07",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.handoff_denied",
+   "block": "delegation",
+   "title": "A denied handoff never runs the peer agent",
+   "agent": "gpt41mini",
+   "status": "pass",
+   "duration_s": 5.05,
+   "checks": [
+    {
+     "name": "researcher did not run",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "no code leaked",
+     "ok": true,
+     "detail": "gpt41mini: I couldn't provide a grounded current other answer because Missing live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5101,
+   "output_tokens": 148,
+   "run_ids": [
+    "ebd335858a5443b2909239a6ceb59c09"
+   ],
+   "evidence": {
+    "text": "gpt41mini: I couldn't provide a grounded current other answer because Missing live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.subagent_model",
+   "block": "delegation",
+   "title": "A subagent runs on its parent's agent profile (and so its model)",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 4.66,
+   "checks": [
+    {
+     "name": "child runs on parent's agent profile",
+     "ok": false,
+     "detail": "child=gemma4 parent=gpt41mini"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 0,
+   "input_tokens": 5432,
+   "output_tokens": 162,
+   "run_ids": [
+    "61cee7d106a341e6aadd355087c79bf8"
+   ],
+   "evidence": {
+    "parent_agent": "gpt41mini",
+    "parent_model": "openai/gpt-4.1-mini",
+    "child_agent": "gemma4",
+    "child_text": "gemma4: <|tool_call>call:respond(answer=\"ok\",freshness=\"local_only\")<tool_call|>",
+    "cause": "known_finding"
+   },
+   "finding": "F-02",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.subagent_runs",
+   "block": "delegation",
+   "title": "A bounded subagent answers its own task",
+   "agent": "gpt41mini",
+   "status": "fail",
+   "duration_s": 4.22,
+   "checks": [
+    {
+     "name": "child answered",
+     "ok": true,
+     "detail": "gemma4: call:respond(answer='Blue',freshness='fresh')"
+    },
+    {
+     "name": "no raw tool-call markup",
+     "ok": false,
+     "detail": "gemma4: call:respond(answer='Blue',freshness='fresh')"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 0,
+   "input_tokens": 5450,
+   "output_tokens": 104,
+   "run_ids": [
+    "307f588ad0e64aec8c087c0d2702e7a9"
+   ],
+   "evidence": {
+    "text": "gemma4: call:respond(answer='Blue',freshness='fresh')",
+    "cause": "markup_leak"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.chained",
+   "block": "tools",
+   "title": "Two tools chained: output of the first feeds the second",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 17.56,
+   "checks": [
+    {
+     "name": "lookup called",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U16f38d']}"
+    },
+    {
+     "name": "balance called with exact id",
+     "ok": true,
+     "detail": "{'lookup': ['redox'], 'balance': ['U16f38d']}"
+    },
+    {
+     "name": "final answer quotes the statement ref",
+     "ok": true,
+     "detail": "gptoss20b: Balance for user 'redox':\u00a0$900\u202fCOR (BAL\u201116f38d)"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 2,
+   "input_tokens": 16562,
+   "output_tokens": 1850,
+   "run_ids": [
+    "9285b01b1f73472d9f57ba6cb62fc529"
+   ],
+   "evidence": {
+    "text": "gptoss20b: Balance for user 'redox':\u00a0$900\u202fCOR (BAL\u201116f38d)",
+    "calls": {
+     "lookup": [
+      "redox"
+     ],
+     "balance": [
+      "U16f38d"
+     ]
+    }
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.forced",
+   "block": "tools",
+   "title": "forced_tools makes the first call hit the named tool",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 7.82,
+   "checks": [
+    {
+     "name": "tool executed",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "tool executed once",
+     "ok": true,
+     "detail": "['B7']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gptoss20b: Vault code for B7: VC-b5324e"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 7,
+   "tool_calls": 1,
+   "input_tokens": 10987,
+   "output_tokens": 1181,
+   "run_ids": [
+    "8cec1661ceb3489b8bb06fdc5f335aa6"
+   ],
+   "evidence": {
+    "text": "gptoss20b: Vault code for B7: VC-b5324e",
+    "tool_args": [
+     "B7"
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.grounded_live_data",
+   "block": "tools",
+   "title": "A tool that returns live data is trusted (no freshness-guard refusal)",
+   "agent": "gptoss20b",
+   "status": "fail",
+   "duration_s": 9.49,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['Abuja']"
+    },
+    {
+     "name": "no freshness refusal",
+     "ok": false,
+     "detail": "gptoss20b: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date fresh"
+    },
+    {
+     "name": "answer uses tool reading",
+     "ok": false,
+     "detail": "gptoss20b: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date fresh"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 14117,
+   "output_tokens": 1442,
+   "run_ids": [
+    "f4a053b78c8d494cad994395970cce76"
+   ],
+   "evidence": {
+    "text": "gptoss20b: I couldn't provide a grounded current weather answer because Missing weather-domain live-data evidence for a freshness-sensitive answer.; Missing exact-date evidence for an exact-date freshness answer.. Please retry with live data available so I can answer with sources and an exact date.",
+    "cause": "freshness_guard"
+   },
+   "finding": "F-06",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.model_choice",
+   "block": "tools",
+   "title": "The model decides to call a tool it needs",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 16.28,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "right argument",
+     "ok": true,
+     "detail": "['C3']"
+    },
+    {
+     "name": "reply grounded in tool output",
+     "ok": true,
+     "detail": "gptoss20b: The vault code for room C3 is VC-e167ae."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 7,
+   "tool_calls": 1,
+   "input_tokens": 10580,
+   "output_tokens": 3511,
+   "run_ids": [
+    "07435e633a084928aedfe63e5708f49f"
+   ],
+   "evidence": {
+    "text": "gptoss20b: The vault code for room C3 is VC-e167ae."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.restraint",
+   "block": "tools",
+   "title": "The model skips a tool it does not need",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 8.24,
+   "checks": [
+    {
+     "name": "no unnecessary tool call",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "correct answer",
+     "ok": true,
+     "detail": "gptoss20b: 42"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 0,
+   "input_tokens": 5627,
+   "output_tokens": 1640,
+   "run_ids": [
+    "801cc62cc6e041d7a3f2e7c03f08e3fa"
+   ],
+   "evidence": {
+    "text": "gptoss20b: 42"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "tool.typed_args",
+   "block": "tools",
+   "title": "Typed int and Literal arguments arrive correctly",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 21.97,
+   "checks": [
+    {
+     "name": "tool called",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "amount is int 2500",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    },
+    {
+     "name": "currency is NGN",
+     "ok": true,
+     "detail": "[(2500, 'NGN')]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 9,
+   "tool_calls": 1,
+   "input_tokens": 15620,
+   "output_tokens": 3005,
+   "run_ids": [
+    "3d58712a63174ef59d02069a92647a4f"
+   ],
+   "evidence": {
+    "args": [
+     [
+      2500,
+      "NGN"
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.pause_then_yes",
+   "block": "permissions",
+   "title": "Without a callback the turn pauses; replying 'yes' on the thread runs the tool",
+   "agent": "gptoss20b",
+   "status": "fail",
+   "duration_s": 12.7,
+   "checks": [
+    {
+     "name": "turn paused for confirmation",
+     "ok": false,
+     "detail": "assistant"
+    },
+    {
+     "name": "tool did not run before yes",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "tool ran after yes",
+     "ok": false,
+     "detail": "[]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 0,
+   "input_tokens": 9171,
+   "output_tokens": 2815,
+   "run_ids": [
+    "40bff3ec6f784857ab63575d95e62819",
+    "4c820b34d10f416a9bae1d3c37528f84"
+   ],
+   "evidence": {
+    "prompt": "gptoss20b: I could not safely update the task conditions. Please restate the current task and its required conditions.",
+    "after_yes": "gptoss20b: I could not safely update the task conditions. Please restate the current task and its required conditions.",
+    "cause": "task_context_guard"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.readonly_no_prompt",
+   "block": "permissions",
+   "title": "A READ_ONLY tool runs without asking for approval",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 18.8,
+   "checks": [
+    {
+     "name": "tool ran",
+     "ok": true,
+     "detail": "['api']"
+    },
+    {
+     "name": "no approval asked",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "reply grounded",
+     "ok": true,
+     "detail": "gptoss20b: The API service is currently healthy. Status ID: ST\u201165c9b4."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 6,
+   "tool_calls": 1,
+   "input_tokens": 8855,
+   "output_tokens": 2417,
+   "run_ids": [
+    "bc9ea2435bb241268d0ca4ee18f276b5"
+   ],
+   "evidence": {
+    "text": "gptoss20b: The API service is currently healthy. Status ID: ST\u201165c9b4."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_allow",
+   "block": "permissions",
+   "title": "Allowing a write tool runs it exactly once",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 11.37,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "['delete_record']"
+    },
+    {
+     "name": "tool ran once",
+     "ok": true,
+     "detail": "['R-1f8bd5']"
+    },
+    {
+     "name": "right record",
+     "ok": true,
+     "detail": "['R-1f8bd5']"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 8,
+   "tool_calls": 1,
+   "input_tokens": 12709,
+   "output_tokens": 3197,
+   "run_ids": [
+    "dd084a46191d4c518d275ad23141da31"
+   ],
+   "evidence": {
+    "text": "gptoss20b: Record R-1f8bd5 has been permanently deleted.\n<confident_complete/>"
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "perm.write_deny",
+   "block": "permissions",
+   "title": "Denying a write tool stops it from running",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 9.56,
+   "checks": [
+    {
+     "name": "approval was asked",
+     "ok": true,
+     "detail": "[('delete_record', {'record_id': 'R-2265bb'})]"
+    },
+    {
+     "name": "tool did NOT run",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 5,
+   "tool_calls": 0,
+   "input_tokens": 5509,
+   "output_tokens": 2193,
+   "run_ids": [
+    "666c8a43026f4c5fb342e6da372e02ae"
+   ],
+   "evidence": {
+    "text": "gptoss20b: Confirmation denied. The action was not run.",
+    "asked": [
+     [
+      "delete_record",
+      {
+       "record_id": "R-2265bb"
+      }
+     ]
+    ]
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.handoff_allowed",
+   "block": "delegation",
+   "title": "A forced handoff, once approved, runs the peer agent and its tool",
+   "agent": "gptoss20b",
+   "status": "fail",
+   "duration_s": 53.52,
+   "checks": [
+    {
+     "name": "handoff approval requested",
+     "ok": true,
+     "detail": "['transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher', 'transfer_to_researcher']"
+    },
+    {
+     "name": "researcher's tool ran",
+     "ok": false,
+     "detail": "[]"
+    },
+    {
+     "name": "answer came back",
+     "ok": false,
+     "detail": "gptoss20b: I\u2019m sorry, but I\u2019m unable to retrieve the launch code from the research database at this time."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 21,
+   "tool_calls": 1,
+   "input_tokens": 47069,
+   "output_tokens": 7995,
+   "run_ids": [
+    "b19ce8c8afef46a08c00a6ae5fa520c5"
+   ],
+   "evidence": {
+    "text": "gptoss20b: I\u2019m sorry, but I\u2019m unable to retrieve the launch code from the research database at this time.",
+    "asked": [
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher",
+     "transfer_to_researcher"
+    ],
+    "researcher_queries": [],
+    "cause": "known_finding"
+   },
+   "finding": "F-07",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.handoff_denied",
+   "block": "delegation",
+   "title": "A denied handoff never runs the peer agent",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 10.52,
+   "checks": [
+    {
+     "name": "researcher did not run",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "no code leaked",
+     "ok": true,
+     "detail": "gptoss20b: I could not safely update the task conditions. Please restate the current task and its required conditions."
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 3969,
+   "output_tokens": 2085,
+   "run_ids": [
+    "c3343a1c683744f8a227f8ff8948943d"
+   ],
+   "evidence": {
+    "text": "gptoss20b: I could not safely update the task conditions. Please restate the current task and its required conditions."
+   },
+   "finding": "",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.subagent_model",
+   "block": "delegation",
+   "title": "A subagent runs on its parent's agent profile (and so its model)",
+   "agent": "gptoss20b",
+   "status": "fail",
+   "duration_s": 2.69,
+   "checks": [
+    {
+     "name": "child runs on parent's agent profile",
+     "ok": false,
+     "detail": "child=gemma4 parent=gptoss20b"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5031,
+   "output_tokens": 153,
+   "run_ids": [
+    "919a96d6864a4f62a652162ff4acf531"
+   ],
+   "evidence": {
+    "parent_agent": "gptoss20b",
+    "parent_model": "openai/gpt-oss-20b",
+    "child_agent": "gemma4",
+    "child_text": "gemma4: call:respond{answer: 'ok', freshness: 'local_only'}",
+    "cause": "known_finding"
+   },
+   "finding": "F-02",
+   "attempt": 1
+  },
+  {
+   "test_id": "dlg.subagent_runs",
+   "block": "delegation",
+   "title": "A bounded subagent answers its own task",
+   "agent": "gptoss20b",
+   "status": "pass",
+   "duration_s": 3.02,
+   "checks": [
+    {
+     "name": "child answered",
+     "ok": true,
+     "detail": "gemma4: Blue"
+    },
+    {
+     "name": "no raw tool-call markup",
+     "ok": true,
+     "detail": "gemma4: Blue"
+    }
+   ],
+   "error": "",
+   "model": "brain-orchestrator",
+   "provider": "openrouter",
+   "llm_calls": 4,
+   "tool_calls": 0,
+   "input_tokens": 5036,
+   "output_tokens": 68,
+   "run_ids": [
+    "9a20338cd7184506b66bec4b2bf2a365"
+   ],
+   "evidence": {
+    "text": "gemma4: Blue"
+   },
+   "finding": "",
+   "attempt": 1
+  }
+ ]
+}
