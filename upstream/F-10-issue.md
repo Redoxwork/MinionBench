@@ -16,10 +16,10 @@ The refs are attribution *claims* written by the judge model. A bad claim should
 ```bash
 pip install openminion==0.1.26
 openminion setup --agent gpt41mini --provider openrouter --model openai/gpt-4.1-mini --no-chat
-python repro_f10.py --agent gpt41mini --tries 6
+python repro/f10.py --agent gpt41mini --tries 6
 ```
 
-`repro_f10.py` (attached below) runs a forced read-only `@tool` turn six times. It wraps `_evaluate_closure_or_unverified` only to **print the exception that OpenMinion swallows** (upstream keeps only the type).
+[`repro_f10.py`](https://github.com/Redoxwork/MinionBench/blob/main/repro/f10.py) runs a forced read-only `@tool` turn six times. It wraps `_evaluate_closure_or_unverified` only to **print the exception that OpenMinion swallows** (upstream keeps only the type).
 
 Typical output:
 
