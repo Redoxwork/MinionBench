@@ -9,7 +9,7 @@ explains every failure, and turns the failures into fixes.
 
 **Repo:** https://github.com/Redoxwork/MinionBench
 
-**Demo video:** _add link_
+**Demo video:** https://youtu.be/EdJ0AGP-slc
 
 ## What it is
 

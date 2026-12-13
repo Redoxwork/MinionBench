@@ -6,7 +6,7 @@ sessions, memory, skills, tasks, delegation, diagnostics…) on real models,
 grades each run, works out *why* things failed, and turns the failures into
 issue drafts you can file.
 
-Built for Cortensor Hackathon #5.
+Built for Cortensor Hackathon #5. **Demo video (3 min):** https://youtu.be/EdJ0AGP-slc
 
 ```
 $ python -m minionbench run
