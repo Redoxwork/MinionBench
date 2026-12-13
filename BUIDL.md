@@ -37,6 +37,7 @@ regressions. A single-file dashboard shows it all.
   failures went from 4/4 to 0/4 in the repro and from 8/28 to 0/28 on the bench.
   Upstream tests: 4604 passed.
 - Gemma 4 tool-call markup leaks into subagent replies (new, 3/3 reproducible): filed as [#1141](https://github.com/openminion/openminion/issues/1141), fix PR [#1142](https://github.com/openminion/openminion/pull/1142) parses Gemma's `call:NAME{...}` format so the call runs instead of leaking.
+- **Run metadata always reported `model: brain-orchestrator`** (new): filed as [#1143](https://github.com/openminion/openminion/issues/1143), fix PR [#1144](https://github.com/openminion/openminion/pull/1144) reports the model that actually served the turn.
 - Gemma 4 had the best pass rate (67%) and lowest latency. gpt-oss-20b beat
   gpt-4.1-mini (64% vs 56%) at about 1/17th of the cost.
 
