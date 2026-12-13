@@ -5,4 +5,4 @@ Both controls reproduced, fixed in fab9b16:
 
 Selection now goes through the existing model-family contract instead of a substring check in the registry: `resolve_model_family` gets a `gemma` family (google/gemma-* used to land on `gemini`) and the behavior resolver passes the resolved family through, so an explicit `provider_identity.model_family` wins.
 
-Both of your cases are tests now, plus a JSON neighbour for a Gemma model. Description is updated to fab9b16 with the grammar moved into the module docstring and a plain Validation section, and it states it's parser/normalization only.
+Both of your cases are tests now, plus a JSON neighbour for a Gemma model. Description is updated to fab9b16 with the grammar moved into a header comment in the module and a plain Validation section, and it states it's parser/normalization only.
