@@ -1,9 +1,8 @@
-Thanks for the review, all six controls were right. Pushed 3fd051e:
+Both controls reproduced, fixed in fab9b16:
 
-- scoped to Gemma models only (not in the shared handler lists anymore)
-- strings decode JSON escapes exactly; bad escapes, empty/unquoted values, duplicate keys and unclosed wrappers are rejected
-- only promotes when the whole reply is calls; prose before/after or a broken second call → nothing promoted
-- added the `call:NAME(key=value)` form since it shows up in the captured replies too
-- each of your controls is now a test, plus captured Gemma replies as fixtures and non-Gemma neighbours
+- a reply that starts with Gemma call syntax is now owned by the Gemma parser. If it's rejected it returns an error and the fallback chain stops, so `call:respond{answer:}{...json...}` gives no calls instead of the json_fallback rescue
+- nesting is capped at 32, so the 600-list input is rejected with no exception
 
-Updated the description: dropped the subagent/respond claim (this is parser normalization only) and used a plain Validation section.
+Selection now goes through the existing model-family contract instead of a substring check in the registry: `resolve_model_family` gets a `gemma` family (google/gemma-* used to land on `gemini`) and the behavior resolver passes the resolved family through, so an explicit `provider_identity.model_family` wins.
+
+Both of your cases are tests now, plus a JSON neighbour for a Gemma model. Description is updated to fab9b16 with the grammar moved into the module docstring and a plain Validation section, and it states it's parser/normalization only.
