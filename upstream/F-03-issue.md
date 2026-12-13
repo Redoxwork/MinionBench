@@ -41,6 +41,8 @@ The same prompt on a plain `Agent(agent_id="gemma4")` returns `'gemma4: ok'`, so
 
 ## Where
 
+Checked on `dev` at 8744a8a (11 Dec): still present.
+
 - `modules/llm/providers/tool_calling/contracts.py`: `_RAW_TOOL_MARKUP_RE` / `_RAW_XML_TOOL_WRAPPER_RE` have no `<|tool_call>` / `<tool_call|>` / `call:<name>{` pattern, so `detect_raw_tool_markup` returns False.
 - There is no parser for the Gemma 4 form `call:NAME{key: value, ...}` (bare keys, single or double quotes).
 
@@ -49,4 +51,4 @@ The same prompt on a plain `Agent(agent_id="gemma4")` returns `'gemma4: ok'`, so
 1. Add `<\|tool_call>`, `<tool_call\|>` and `^\s*call:[\w.-]+\{` to the raw-markup detectors, so the existing leak handling triggers.
 2. Parse `call:NAME{...}` into a `ProviderToolCall` by normalising bare keys and quotes to JSON, so the `respond` call is executed instead of shown.
 
-Found with MinionBench (Cortensor Hackathon #5): https://github.com/Redoxwork/MinionBench
+Found with MinionBench (Cortensor Hackathon #5): https://github.com/Redoxwork/MinionBench (repro: `repro/f03.py`)
