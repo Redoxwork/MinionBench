@@ -2,20 +2,15 @@
 
 Refs #1141
 
-Head `fab9b16` on `dev` `8744a8a`.
+- Head `08e7fa2` on `dev` `8744a8a`. Scope: text tool-call parsing and normalization only. It does not show `respond` dispatch, subagent delivery, or success against a live provider. The captured Gemma replies used as fixtures are author evidence from #1141.
+- There is one selection authority: the behavior profile's `parser_plugin_selection`. `resolve_behavior_profile` adds `gemma_call` when the resolved model family is `gemma`, and an explicit `provider_identity.model_family` wins. `resolve_tool_call_source_precedence` records that selection in the adapter's normalization metadata (`tool_call_parser_plugin_selection`). The runtime inline-tool-call step (`runtime/client.py`) and `normalize_provider_response` reuse the recorded selection instead of inferring from the model name. Without a recorded selection, Gemma parsing does not run.
+- The family classification is a proposal for maintainers to accept or reject: `resolve_model_family` maps names containing `gemma` to `gemma`. Before this, `google/gemma-*` fell through to `gemini` via the `google/` prefix. Request compatibility keys only on `service_vendor`, so it is unaffected.
+- The grammar and ownership contract is the header comment in `models/gemma_call.py`. A reply that starts with Gemma call syntax is either fully parsed or rejected with an error that stops the fallback chain. Number conversion and nesting depth (32) are rejected inside the parser.
+- `<|tool_call>` and `<tool_call|>` are added to the shared raw-markup detector, so an unparseable wrapped call takes the existing `UNEXECUTABLE_TOOL_ENVELOPE` path.
 
-## What changes
+Validation
 
-- **Selection.** The parser is selected through the existing provider-identity model-family contract. `resolve_model_family` now maps model names containing `gemma` to a new `gemma` family (`GEMMA_MODEL_FAMILY`). Before this, `google/gemma-*` fell through to `gemini` via the `google/` prefix. `resolve_behavior_profile` passes the resolved identity's `model_family` to `resolve_fallback_parser_plugins`, so an explicit `provider_identity.model_family` takes precedence. If the identity has no family, as with OpenRouter, the family comes from the model name. Request compatibility keys only on `service_vendor`, so it is unaffected.
-- **Ownership.** A reply that starts with Gemma call syntax (`call:NAME{` / `call:NAME(`, optionally after `<|tool_call>`) is owned by `gemma_call`. If it is rejected, the parser returns a `ToolCallParseError` and the fallback chain stops, so no later parser promotes a fragment of it. A reply that doesn't start that way is not claimed, and the other parsers run exactly as before.
-- **Grammar.** The grammar contract is the header comment in `models/gemma_call.py`. In short: the whole reply must be calls, wrapper markers come in pairs, strings use exact JSON escapes, and nesting is capped at 32 levels.
-- `<|tool_call>` and `<tool_call|>` are added to the shared raw-markup detector, so an unparseable wrapped call takes the existing `UNEXECUTABLE_TOOL_ENVELOPE` path. A bare `call:` reply is only checked for Gemma-family models.
-
-Evidence boundary: these are parser and normalization controls. They do not show `respond` dispatch, subagent delivery, or success against a live provider. The captured replies used as fixtures are attributed author evidence from #1141.
-
-## Validation
-
-- `pytest tests/test_tool_calling_gemma.py`: 29 passed. This includes your two controls (`call:respond{answer:}{"name":"respond",...}` gives no calls through the behavior-profile selection and through `normalize_provider_response`; 600 nested lists give no calls and no exception), a JSON tool-call neighbour for a Gemma model that still uses `json_fallback`, and the model-family selection cases.
-- `pytest tests/llm tests/cli tests/brain tests/services tests/api tests/test_brain_bridge_parity.py tests/test_tool_call*.py tests/test_tool_calling*.py tests/test_provider*.py`: 10604 passed, 4 skipped, 1 xfailed, 1 failed (`test_pbpgh_05_bounded_extension_proof`, which also fails on `dev` because of a missing docs artifact).
+- `pytest tests/test_tool_calling_gemma.py`: 36 passed. This includes the OpenRouter adapter → runtime chain with a stubbed HTTP response, the explicit-identity controls (`local-alias` with family `gemma` is selected; `google/gemma-4-31b-it` with explicit family `gemini` is not selected), the same decision in both the runtime and normalizer paths, model name alone not selecting Gemma, a 5,000-digit integer rejected next to an ordinary 20-digit integer, depth 600, and malformed-Gemma-then-JSON.
+- `pytest tests/llm tests/cli tests/brain tests/services tests/api tests/test_brain_bridge_parity.py tests/test_tool_call*.py tests/test_tool_calling*.py tests/test_provider*.py`: 10618 passed, 4 skipped, 1 xfailed, 1 failed (`test_pbpgh_05_bounded_extension_proof`, which also fails on `dev` because of a missing docs artifact).
 - `ruff check .` and `ruff format --check .` are clean.
-- `scripts.validate.mypy_error_budget` gives the same total for this branch and for `dev` 8744a8a in the same environment (4286), and the whole-tree mypy output is identical between them.
+- `scripts.validate.mypy_error_budget`: 4286 on both this branch and `dev` 8744a8a in the same environment, with identical whole-tree mypy output.

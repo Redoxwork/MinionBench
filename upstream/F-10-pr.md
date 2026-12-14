@@ -1,23 +1,14 @@
-**Title:** brain(closure): drop unprovable judge memory_use_refs instead of voiding the verdict
+**Title:** fix(brain): drop unprovable judge memory_use_refs instead of voiding the verdict
 
-Fixes #1119
+Refs #1119
 
-## What
+- Proposed contract change, on hold for the brain/core decision. It is not a behavior-preserving cleanup.
+- Today `_validate_closure_memory_use_refs` raises when the closure judge cites memory outside `decision_memory_refs`, names another producer, or attaches refs to a non-closing verdict. Closure fails closed (#905), so the turn ends as `act_closure_unverified` / "closure judgment unavailable" (#1021).
+- Proposed: drop the refs the closure call can't prove, emit `brain.closure.memory_use_refs_dropped`, and keep the verdict. Invalid refs still never reach memory feedback. A missing verdict still fails closed, and the mutation-without-evidence guard is unchanged.
+- If the policy is accepted, I'll rename the helper to describe filtering, trim the docstring to one boundary rationale, add an Unreleased note, and add a regression in the existing closure fixtures covering the verdict/feedback contract, mixed valid and invalid refs, non-closing and malformed-output neighbours, and the existing guards. Until then, no further implementation.
 
-`_validate_closure_memory_use_refs` raised `ValueError` when the closure judge model cited a memory record outside `decision_memory_refs`, named another producer, or attached refs to a non-closing verdict. Because closure fails closed (#905), the turn ended as "closure judgment unavailable" (#1021) after its tools had already run.
+Validation
 
-This change keeps only the refs the closure call can prove, emits `brain.closure.memory_use_refs_dropped` (kept/dropped counts and reasons), and returns the verdict. Invalid refs still never reach memory feedback.
-
-## Tests
-
-- `tests/brain/test_memory_use_attribution.py`: the two `pytest.raises` cases are now drop cases (unavailable memory, foreign producer), plus new cases for a non-closing verdict and for valid refs passing through unchanged.
-- `tests/brain`: 4604 passed. The 1 failure (`test_skill_pipeline::test_no_magic_phrase_dense_prompt_does_not_trigger_fast_path`) also fails on `dev` without this change.
-
-## Live check (gpt-4.1-mini via OpenRouter)
-
-| | before | after |
-|---|---|---|
-| repro script, 4 forced-tool turns | 4/4 lost | 0/4 |
-| MinionBench tools+permissions+models, x2 | 8/28 closure failures | 0/28 |
-
-Repro and bench: https://github.com/Redoxwork/MinionBench (`repro/f10.py`)
+- `pytest tests/brain/test_memory_use_attribution.py` passed at `9f70c14`. These cases call the private filter directly and do not cover the caller, finalization or feedback path.
+- `pytest tests/brain` at `9f70c14`: 4604 passed, 1 failed (`test_skill_pipeline::test_no_magic_phrase_dense_prompt_does_not_trigger_fast_path`, which also fails on `dev`).
+- Author-only evidence, not independently qualified: the MinionBench repro (`repro/f10.py`) and a live gpt-4.1-mini run via OpenRouter, 4/4 → 0/4 lost turns and 8/28 → 0/28 closure failures.

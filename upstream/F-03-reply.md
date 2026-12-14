@@ -1,8 +1,7 @@
-Both controls reproduced, fixed in fab9b16:
+Thanks, all three addressed in 08e7fa2:
 
-- a reply that starts with Gemma call syntax is now owned by the Gemma parser. If it's rejected it returns an error and the fallback chain stops, so `call:respond{answer:}{...json...}` gives no calls instead of the json_fallback rescue
-- nesting is capped at 32, so the 600-list input is rejected with no exception
+- big ints: number conversion is now inside the parser boundary, so 5,000 digits is rejected with no raise. Ordinary ints still parse; both are tests
+- one selection: the behavior profile's `parser_plugin_selection` is the only decision now. Source precedence records it in the adapter normalization metadata, and the runtime inline step and `normalize_provider_response` reuse it instead of looking at the model name. Your `local-alias`/gemma and `google/gemma`/explicit gemini cases are tests on both paths, plus the OpenRouter adapter → runtime chain with a stubbed response
+- description refreshed to this head, scope stated as parsing/normalization only, plain Validation
 
-Selection now goes through the existing model-family contract instead of a substring check in the registry: `resolve_model_family` gets a `gemma` family (google/gemma-* used to land on `gemini`) and the behavior resolver passes the resolved family through, so an explicit `provider_identity.model_family` wins.
-
-Both of your cases are tests now, plus a JSON neighbour for a Gemma model. Description is updated to fab9b16 with the grammar moved into a header comment in the module and a plain Validation section, and it states it's parser/normalization only.
+The `gemma` family in `resolve_model_family` is still my proposal. If you'd rather not add a family, I can switch it to an explicit opt-in on the identity instead. Just say which.
