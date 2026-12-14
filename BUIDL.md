@@ -41,6 +41,13 @@ regressions. A single-file dashboard shows it all.
 - Gemma 4 had the best pass rate (67%) and lowest latency. gpt-oss-20b beat
   gpt-4.1-mini (64% vs 56%) at about 1/17th of the cost.
 
+## Upstream review status (14 Dec)
+
+- All three fix PRs are in active review with the OpenMinion maintainer, and every review point so far has been answered.
+- #1142 (Gemma) is on its 4th round: one parser selection path, number and depth limits inside the parser, and a stricter grammar. 36 Gemma tests and 6,185 wider tests pass at `582f9ba`.
+- #1120 is now framed as a proposed contract change, waiting on a brain/core policy decision. #1144 is waiting on the maintainer's choice of metadata contract.
+- The maintainer has a brain/core hold in place, so none of them will merge before the deadline.
+
 ## Building blocks tested
 
 All 10. See BUILDING_BLOCKS.md.
