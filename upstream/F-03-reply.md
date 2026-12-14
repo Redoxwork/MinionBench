@@ -1,7 +1,7 @@
-Thanks, all three addressed in 08e7fa2:
+Thanks. Done in 582f9ba:
 
-- big ints: number conversion is now inside the parser boundary, so 5,000 digits is rejected with no raise. Ordinary ints still parse; both are tests
-- one selection: the behavior profile's `parser_plugin_selection` is the only decision now. Source precedence records it in the adapter normalization metadata, and the runtime inline step and `normalize_provider_response` reuse it instead of looking at the model name. Your `local-alias`/gemma and `google/gemma`/explicit gemini cases are tests on both paths, plus the OpenRouter adapter → runtime chain with a stubbed response
-- description refreshed to this head, scope stated as parsing/normalization only, plain Validation
+- inlined the `_recorded_parser_plugin_selection` lookup at its one caller in `runtime/client.py`. Same contract: list -> list of str, anything else -> None, so no recorded selection still means no Gemma parsing
+- dropped the duplicate "stops the chain" / model-scoped comments in `registry.py`. The grammar header in `gemma_call.py` is the one place that describes it now
+- description is now on this head (the earlier refresh hadn't been posted, my bad). It no longer mentions b141b2f, the eight-test count or global registration
 
-The `gemma` family in `resolve_model_family` is still my proposal. If you'd rather not add a family, I can switch it to an explicit opt-in on the identity instead. Just say which.
+`tests/test_tool_calling_gemma.py` 36 passed, ruff check/format clean. Understood that this is parsing/component evidence only and the family inference and core hold stay as they are.

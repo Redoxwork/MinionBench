@@ -2,7 +2,7 @@
 
 Refs #1141
 
-- Head `08e7fa2` on `dev` `8744a8a`. Scope: text tool-call parsing and normalization only. It does not show `respond` dispatch, subagent delivery, or success against a live provider. The captured Gemma replies used as fixtures are author evidence from #1141.
+- Head `582f9ba` on `dev` `8744a8a`. Scope: text tool-call parsing and normalization only. It does not show `respond` dispatch, subagent delivery, or success against a live provider. The captured Gemma replies used as fixtures are author evidence from #1141.
 - There is one selection authority: the behavior profile's `parser_plugin_selection`. `resolve_behavior_profile` adds `gemma_call` when the resolved model family is `gemma`, and an explicit `provider_identity.model_family` wins. `resolve_tool_call_source_precedence` records that selection in the adapter's normalization metadata (`tool_call_parser_plugin_selection`). The runtime inline-tool-call step (`runtime/client.py`) and `normalize_provider_response` reuse the recorded selection instead of inferring from the model name. Without a recorded selection, Gemma parsing does not run.
 - The family classification is a proposal for maintainers to accept or reject: `resolve_model_family` maps names containing `gemma` to `gemma`. Before this, `google/gemma-*` fell through to `gemini` via the `google/` prefix. Request compatibility keys only on `service_vendor`, so it is unaffected.
 - The grammar and ownership contract is the header comment in `models/gemma_call.py`. A reply that starts with Gemma call syntax is either fully parsed or rejected with an error that stops the fallback chain. Number conversion and nesting depth (32) are rejected inside the parser.
